@@ -99,7 +99,7 @@ internal sealed class GamepadSource : IDisposable
 
         // The gamepad collection (usage page 1, usage 5) of this very device.
         var selector = HidDevice.GetDeviceSelector(0x01, 0x05, Sony, (ushort)product);
-        var interfaces = await DeviceInformation.FindAllAsync(selector, ["System.Devices.ContainerId"]);
+        var interfaces = await DeviceInformation.FindAllAsync(selector, new[] { "System.Devices.ContainerId" });
         var match = interfaces.FirstOrDefault(candidate =>
             candidate.Properties.TryGetValue("System.Devices.ContainerId", out var container)
             && container is Guid guid

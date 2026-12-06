@@ -62,34 +62,34 @@ internal sealed class DemoSource : IDisposable
         {
             Id = Earbuds, Name = "AirPods Pro", Address = 0x7C04_D0A1_22F0, Transport = "classic", Connected = true,
             ClassOfDevice = 0x24_0418, VendorSource = 1, VendorId = Apple, ProductId = 0x200E,
-            Services = [0x110B, 0x110C, 0x110E, 0x111E],
+            Services = new ushort[] { 0x110B, 0x110C, 0x110E, 0x111E },
         },
         new()
         {
             Id = Mouse, Name = "MX Anywhere 3", Address = 0xD1A0_3381_5E02, Transport = "le", Connected = true,
             Appearance = 0x03C2, VendorSource = 2, VendorId = 0x046D, ProductId = 0xB025,
-            Services = [0x1812, 0x180F, 0x180A], Battery = 64,
+            Services = new ushort[] { 0x1812, 0x180F, 0x180A }, Battery = 64,
         },
         new()
         {
             Id = "demo-keyboard", Name = "Keychron K5 SE", Address = 0xDC2C_26A0_0611, Transport = "classic",
-            Connected = true, ClassOfDevice = 0x2540, Services = [0x1124],
+            Connected = true, ClassOfDevice = 0x2540, Services = new ushort[] { 0x1124 },
         },
         new()
         {
             Id = Pad, Name = "DualSense Wireless Controller", Address = 0xA0AB_5112_9C4E, Transport = "classic",
             Connected = true, ClassOfDevice = 0x2508, VendorSource = 2, VendorId = 0x054C, ProductId = 0x0CE6,
-            Services = [0x1124],
+            Services = new ushort[] { 0x1124 },
         },
         new()
         {
             Id = "demo-phone", Name = "Pixel 9", Address = 0x3C28_6D40_77B1, Transport = "dual", Connected = true,
-            ClassOfDevice = 0x5A_020C, Services = [0x110A, 0x111F, 0x112F, 0x1132],
+            ClassOfDevice = 0x5A_020C, Services = new ushort[] { 0x110A, 0x111F, 0x112F, 0x1132 },
         },
         new()
         {
             Id = "demo-headphones", Name = "WH-1000XM5", Address = 0x88C9_E8F2_0D35, Transport = "classic",
-            Connected = false, ClassOfDevice = 0x24_0404, Services = [0x110B, 0x110E, 0x111E], Battery = 70,
+            Connected = false, ClassOfDevice = 0x24_0404, Services = new ushort[] { 0x110B, 0x110E, 0x111E }, Battery = 70,
             LastConnectedMs = DateTimeOffset.UtcNow.AddHours(-3).ToUnixTimeMilliseconds(),
         },
     ];

@@ -36,7 +36,7 @@ internal sealed class PairingSearch : IDisposable
 
     /// <summary>Devices found that have a name, by name.</summary>
     public IReadOnlyList<DeviceInformation> Found =>
-        [.. _found.Values.Where(info => !string.IsNullOrWhiteSpace(info.Name)).OrderBy(info => info.Name)];
+        _found.Values.Where(info => !string.IsNullOrWhiteSpace(info.Name)).OrderBy(info => info.Name).ToArray();
 
     /// <summary>Raised on the UI thread when the list changed.</summary>
     public event Action? Changed;

@@ -190,7 +190,7 @@ internal sealed partial class SystemDeviceSource : IDisposable
             VendorSource = vendorSource,
             VendorId = vendorId,
             ProductId = productId,
-            Services = [.. services],
+            Services = services.ToArray(),
             Battery = container.Select(node => node.Battery).FirstOrDefault(level => level is not null),
             LastConnectedMs = connected ? null : container.Max(node => node.LastConnected)?.ToUnixTimeMilliseconds(),
         };

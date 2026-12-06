@@ -39,10 +39,12 @@ So never take a theme brush from `Application.Current.Resources` in code: such a
 ## Checking a change
 
 ```
-dotnet build src/BtManage/BtManage.csproj -c Release
+dotnet publish src/BtManage/BtManage.csproj -c Release -r win-x64 -p:Platform=x64 -p:WindowsSdkPackageVersion=10.0.19041.87 -o out/check
 ```
 
-Warnings are errors. Then look at it:
+Warnings are errors. Check with `publish`, as CI does, not with `build`: only a publish for a runtime runs the trimming analyzers of CsWinRT. CI also takes the newest .NET 10 SDK, and with it the newest Windows projection (`Microsoft.Windows.SDK.NET.Ref`), whose analyzers may be stricter than the local one; `WindowsSdkPackageVersion` gives the local build the same one. Raise it when nuget.org has a newer release. Such an analyzer refuses, for one, a collection expression (`[1, 2]`) whose type is an interface such as `IReadOnlyList<T>` or `IEnumerable<T>`: write an array (`new ushort[] { 1, 2 }`) or `.ToArray()`. An empty `[]` is allowed.
+
+Then look at it:
 
 ```
 BtManage.exe --demo                       the window, on made-up devices
