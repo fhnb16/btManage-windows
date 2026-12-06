@@ -58,6 +58,7 @@
   <data name="NoDevicesHint" xml:space="preserve"><value>Добавьте устройство в параметрах Bluetooth Windows</value></data>
   <data name="Connect" xml:space="preserve"><value>Подключить</value></data>
   <data name="Disconnect" xml:space="preserve"><value>Отключить</value></data>
+  <data name="UseForSound" xml:space="preserve"><value>Выводить звук сюда</value></data>
   <data name="More" xml:space="preserve"><value>Ещё</value></data>
   <data name="RemoveDevice" xml:space="preserve"><value>Удалить устройство</value></data>
   <data name="ForgetHistory" xml:space="preserve"><value>Очистить историю заряда</value></data>
@@ -84,6 +85,56 @@
   <data name="SourceGatt" xml:space="preserve"><value>Служба батареи</value></data>
   <data name="SourceHid" xml:space="preserve"><value>HID-отчёт</value></data>
   <data name="SourceGamepad" xml:space="preserve"><value>Интерфейс игровых контроллеров</value></data>
+  <data name="InfoLastConnected" xml:space="preserve"><value>Последнее подключение</value></data>
+  <data name="DeviceNotifications" xml:space="preserve"><value>Уведомления об этом устройстве</value></data>
+  <data name="RemoveDialogTitle" xml:space="preserve"><value>Удалить {0}?</value></data>
+  <data name="RemoveDialogText" xml:space="preserve"><value>Сопряжение будет разорвано. Чтобы пользоваться устройством снова, его придётся подключить заново</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="ActionFailed" xml:space="preserve"><value>Не получилось</value></data>
+  <data name="ActionFailedHint" xml:space="preserve"><value>Windows отклонила запрос. Попробуйте через параметры Bluetooth Windows</value></data>
+  <data name="SettingsGeneral" xml:space="preserve"><value>Общие</value></data>
+  <data name="SettingAutostart" xml:space="preserve"><value>Запускать вместе с Windows</value></data>
+  <data name="SettingBluetooth" xml:space="preserve"><value>Bluetooth</value></data>
+  <data name="SettingsAppearance" xml:space="preserve"><value>Оформление</value></data>
+  <data name="SettingDesign" xml:space="preserve"><value>Стиль интерфейса</value></data>
+  <data name="DesignFluent" xml:space="preserve"><value>Fluent</value></data>
+  <data name="DesignMaterial" xml:space="preserve"><value>Material</value></data>
+  <data name="SettingTheme" xml:space="preserve"><value>Тема</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Как в системе</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Светлая</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Тёмная</value></data>
+  <data name="SettingAccent" xml:space="preserve"><value>Акцентный цвет</value></data>
+  <data name="AccentSystem" xml:space="preserve"><value>Как в системе</value></data>
+  <data name="AccentBluetooth" xml:space="preserve"><value>Синий Bluetooth</value></data>
+  <data name="SettingBackdrop" xml:space="preserve"><value>Фон окон</value></data>
+  <data name="BackdropAuto" xml:space="preserve"><value>Авто</value></data>
+  <data name="BackdropAcrylic" xml:space="preserve"><value>Acrylic</value></data>
+  <data name="BackdropMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="BackdropMicaAlt" xml:space="preserve"><value>Mica Alt</value></data>
+  <data name="SettingLanguage" xml:space="preserve"><value>Язык</value></data>
+  <data name="LanguageSystem" xml:space="preserve"><value>Как в системе</value></data>
+  <data name="SettingRestartHint" xml:space="preserve"><value>Для применения приложение перезапустится</value></data>
+  <data name="SettingsNotifications" xml:space="preserve"><value>Уведомления</value></data>
+  <data name="SettingNotifyArrival" xml:space="preserve"><value>Когда наушники подключаются или оказываются рядом</value></data>
+  <data name="SettingNotifyLow" xml:space="preserve"><value>Когда заряд становится низким</value></data>
+  <data name="SettingThreshold" xml:space="preserve"><value>Порог низкого заряда</value></data>
+  <data name="SettingsControllers" xml:space="preserve"><value>Геймпады</value></data>
+  <data name="SettingPlayStation" xml:space="preserve"><value>Читать заряд геймпадов PlayStation</value></data>
+  <data name="SettingPlayStationHint" xml:space="preserve"><value>Переводит геймпад в режим полных отчётов. Игры, которые читают его через DirectInput, могут перестать его видеть до переподключения</value></data>
+  <data name="SettingsUpdates" xml:space="preserve"><value>Обновления</value></data>
+  <data name="SettingAutoUpdate" xml:space="preserve"><value>Проверять обновления раз в день</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Проверить сейчас</value></data>
+  <data name="UpdateChecking" xml:space="preserve"><value>Проверка</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>Установлена последняя версия</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Доступна версия {0}</value></data>
+  <data name="UpdateInstall" xml:space="preserve"><value>Установить</value></data>
+  <data name="UpdateDownloading" xml:space="preserve"><value>Загрузка, {0} %</value></data>
+  <data name="UpdateCheckFailed" xml:space="preserve"><value>Не удалось проверить обновления</value></data>
+  <data name="UpdateInstallFailed" xml:space="preserve"><value>Не удалось установить. Скачайте обновление со страницы выпуска</value></data>
+  <data name="UpdateReleasePage" xml:space="preserve"><value>Страница выпуска</value></data>
+  <data name="SettingsAbout" xml:space="preserve"><value>О программе</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>Версия {0}, ядро {1}</value></data>
+  <data name="ToastLow" xml:space="preserve"><value>Низкий заряд: {0}</value></data>
   <data name="SourceAap" xml:space="preserve"><value>Протокол аксессуаров</value></data>
   <data name="UpdateRetry" xml:space="preserve"><value>Повторить</value></data>
   <data name="SettingsSharing" xml:space="preserve"><value>Обмен с другими устройствами</value></data>
@@ -138,57 +189,7 @@
   <data name="ShareReceived" xml:space="preserve"><value>{0} от {1}</value></data>
   <data name="ShareSent" xml:space="preserve"><value>{0} для {1}</value></data>
   <data name="ShareFailed" xml:space="preserve"><value>Не отправлено, {0}: {1}</value></data>
-  <data name="InfoLastConnected" xml:space="preserve"><value>Последнее подключение</value></data>
-  <data name="DeviceNotifications" xml:space="preserve"><value>Уведомления об этом устройстве</value></data>
-  <data name="RemoveDialogTitle" xml:space="preserve"><value>Удалить {0}?</value></data>
-  <data name="RemoveDialogText" xml:space="preserve"><value>Сопряжение будет разорвано. Чтобы пользоваться устройством снова, его придётся подключить заново</value></data>
-  <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
-  <data name="ActionFailed" xml:space="preserve"><value>Не получилось</value></data>
-  <data name="ActionFailedHint" xml:space="preserve"><value>Windows отклонила запрос. Попробуйте через параметры Bluetooth Windows</value></data>
-  <data name="SettingsGeneral" xml:space="preserve"><value>Общие</value></data>
-  <data name="SettingAutostart" xml:space="preserve"><value>Запускать вместе с Windows</value></data>
-  <data name="SettingBluetooth" xml:space="preserve"><value>Bluetooth</value></data>
-  <data name="SettingsAppearance" xml:space="preserve"><value>Оформление</value></data>
-  <data name="SettingDesign" xml:space="preserve"><value>Стиль интерфейса</value></data>
-  <data name="DesignFluent" xml:space="preserve"><value>Fluent</value></data>
-  <data name="DesignMaterial" xml:space="preserve"><value>Material</value></data>
-  <data name="SettingTheme" xml:space="preserve"><value>Тема</value></data>
-  <data name="ThemeSystem" xml:space="preserve"><value>Как в системе</value></data>
-  <data name="ThemeLight" xml:space="preserve"><value>Светлая</value></data>
-  <data name="ThemeDark" xml:space="preserve"><value>Тёмная</value></data>
-  <data name="SettingAccent" xml:space="preserve"><value>Акцентный цвет</value></data>
-  <data name="AccentSystem" xml:space="preserve"><value>Как в системе</value></data>
-  <data name="AccentBluetooth" xml:space="preserve"><value>Синий Bluetooth</value></data>
-  <data name="SettingBackdrop" xml:space="preserve"><value>Фон окон</value></data>
-  <data name="BackdropAuto" xml:space="preserve"><value>Авто</value></data>
-  <data name="BackdropAcrylic" xml:space="preserve"><value>Acrylic</value></data>
-  <data name="BackdropMica" xml:space="preserve"><value>Mica</value></data>
-  <data name="BackdropMicaAlt" xml:space="preserve"><value>Mica Alt</value></data>
   <data name="BackdropSolid" xml:space="preserve"><value>Сплошной</value></data>
-  <data name="SettingLanguage" xml:space="preserve"><value>Язык</value></data>
-  <data name="LanguageSystem" xml:space="preserve"><value>Как в системе</value></data>
-  <data name="SettingRestartHint" xml:space="preserve"><value>Для применения приложение перезапустится</value></data>
-  <data name="SettingsNotifications" xml:space="preserve"><value>Уведомления</value></data>
-  <data name="SettingNotifyArrival" xml:space="preserve"><value>Когда наушники подключаются или оказываются рядом</value></data>
-  <data name="SettingNotifyLow" xml:space="preserve"><value>Когда заряд становится низким</value></data>
-  <data name="SettingThreshold" xml:space="preserve"><value>Порог низкого заряда</value></data>
-  <data name="SettingsControllers" xml:space="preserve"><value>Геймпады</value></data>
-  <data name="SettingPlayStation" xml:space="preserve"><value>Читать заряд геймпадов PlayStation</value></data>
-  <data name="SettingPlayStationHint" xml:space="preserve"><value>Переводит геймпад в режим полных отчётов. Игры, которые читают его через DirectInput, могут перестать его видеть до переподключения</value></data>
-  <data name="SettingsUpdates" xml:space="preserve"><value>Обновления</value></data>
-  <data name="SettingAutoUpdate" xml:space="preserve"><value>Проверять обновления раз в день</value></data>
-  <data name="UpdateCheck" xml:space="preserve"><value>Проверить сейчас</value></data>
-  <data name="UpdateChecking" xml:space="preserve"><value>Проверка</value></data>
-  <data name="UpdateUpToDate" xml:space="preserve"><value>Установлена последняя версия</value></data>
-  <data name="UpdateAvailable" xml:space="preserve"><value>Доступна версия {0}</value></data>
-  <data name="UpdateInstall" xml:space="preserve"><value>Установить</value></data>
-  <data name="UpdateDownloading" xml:space="preserve"><value>Загрузка, {0} %</value></data>
-  <data name="UpdateCheckFailed" xml:space="preserve"><value>Не удалось проверить обновления</value></data>
-  <data name="UpdateInstallFailed" xml:space="preserve"><value>Не удалось установить. Скачайте обновление со страницы выпуска</value></data>
-  <data name="UpdateReleasePage" xml:space="preserve"><value>Страница выпуска</value></data>
-  <data name="SettingsAbout" xml:space="preserve"><value>О программе</value></data>
-  <data name="AboutVersion" xml:space="preserve"><value>Версия {0}, ядро {1}</value></data>
-  <data name="ToastLow" xml:space="preserve"><value>Низкий заряд: {0}</value></data>
   <data name="SettingsDeveloper" xml:space="preserve"><value>Для разработчиков</value></data>
   <data name="SettingDeveloper" xml:space="preserve"><value>Инструменты разработчика</value></data>
   <data name="SettingDeveloperHint" xml:space="preserve"><value>Свои команды устройству. Неверная команда может изменить настройки устройства</value></data>

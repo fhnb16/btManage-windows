@@ -23,6 +23,10 @@ internal static class DeviceActions
     public static Task<bool> DisconnectAudioAsync(Device device) =>
         Task.Run(() => AudioConnection.Disconnect(SystemDeviceSource.NodesOf(device.Id)));
 
+    /// <summary>Sends sound and calls to a connected audio device.</summary>
+    public static Task<bool> UseForSoundAsync(Device device) =>
+        Task.Run(() => AudioConnection.MakeDefault(SystemDeviceSource.NodesOf(device.Id)));
+
     /// <summary>Removes the pairing, as "Remove device" in Windows Settings does.</summary>
     public static async Task<bool> UnpairAsync(Device device)
     {

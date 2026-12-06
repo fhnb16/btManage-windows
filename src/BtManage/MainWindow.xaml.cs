@@ -295,6 +295,9 @@ public sealed partial class MainWindow : Window
         ConnectButton.Visibility = VisibleIf(_canSwitchAudio);
         ConnectButton.Content = Strings.Get(device.Connected ? "Disconnect" : "Connect");
         ConnectButton.IsEnabled = !_busy;
+        SoundButton.Visibility = VisibleIf(_canSwitchAudio && device.Connected);
+        SoundButton.Content = Strings.Get("UseForSound");
+        SoundButton.IsEnabled = !_busy;
         RemoveItem.Visibility = VisibleIf(device.Paired);
         RemoveSeparator.Visibility = VisibleIf(device.Paired);
 
@@ -421,6 +424,29 @@ public sealed partial class MainWindow : Window
             // The new state arrives through the device tree a moment later.
             _busy = false;
             ConnectButton.IsEnabled = true;
+        }
+    }
+
+    private async void OnSoundClick(object sender, RoutedEventArgs e)
+    {
+        if (_selectedId is null || _monitor.Find(_selectedId) is not { } device || _busy)
+        {
+            return;
+        }
+
+        _busy = true;
+        SoundButton.IsEnabled = false;
+        try
+        {
+            if (!await DeviceActions.UseForSoundAsync(device))
+            {
+                await ShowFailureAsync();
+            }
+        }
+        finally
+        {
+            _busy = false;
+            SoundButton.IsEnabled = true;
         }
     }
 

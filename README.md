@@ -8,7 +8,7 @@ For Windows 10 and Windows 11.
 
 - **Tray panel.** Click the icon: the earbuds in use with their three levels, then the other active devices.
 - **Window.** Every paired device, grouped by state. For each: batteries, an estimate of the time left, a chart of the last 24 hours, type, address, profiles and signal.
-- **Control.** Connect and disconnect audio devices, remove a pairing, switch Bluetooth on and off.
+- **Control.** Connect and disconnect audio devices, send sound and calls to connected headphones (through an interface of Windows' sound settings outside the public one; not tried on a device yet), remove a pairing, switch Bluetooth on and off.
 - **Notifications.** When your headphones connect or come near, and when a battery drops to the threshold. Clicking one opens the window on that device.
 - **Remembered levels.** A level that is no longer reported, such as the case with both earbuds out, stays on screen with its age.
 - **Sharing with other btManage** on the same network, Android and Linux included (the Share page under the devices): the devices find each other, pair once by a six-digit code, then send text and files both ways; received files land in Downloads\btManage. Windows asks once whether btManage may take connections from the network. Items come only from paired devices and only while taking is switched on; nothing is encrypted yet.

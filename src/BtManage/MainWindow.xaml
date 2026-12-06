@@ -85,6 +85,7 @@
                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                    <Button x:Name="SoundButton" Click="OnSoundClick" Visibility="Collapsed" />
                                     <Button x:Name="ConnectButton" MinWidth="112" Click="OnConnectClick" Visibility="Collapsed" />
                                     <Button x:Name="MoreButton" Width="36" Height="32" Padding="0">
                                         <FontIcon Glyph="&#xE712;" FontSize="16" />

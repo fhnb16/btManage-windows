@@ -8,6 +8,7 @@
 - The developer console (0.6.0, `ConsoleWindow.cs`, `Bluetooth/DeviceConsole.cs`), written without a build: GATT on a Bluetooth LE mouse (connect lists the characteristics, read 2A19, subscribe), a serial module on SPP with AT commands, the Fast Pair ring on Fast Pair earbuds. The window follows the theme and backdrop; the log stays scrolled to its end.
 
 - Connect and disconnect of audio devices (`Bluetooth/AudioConnection.cs`). Finding the audio filters is checked; sending the request is not.
+- "Use for sound" (0.7.0, `AudioConnection.MakeDefault`): the stereo output becomes the default for sound, the hands-free output and microphone the default for calls, through `IPolicyConfig`, which is outside the public interface. Built, not run. To try: the sound flyout shows the headphones as the output afterwards; a call in Teams uses their microphone; on Windows 11 with one joined endpoint per headset, that one takes every role.
 - Removing a pairing.
 - Fast Pair earbuds, Xbox controllers on Bluetooth Classic, DUALSHOCK 4 and DualSense.
 - Windows 10: Acrylic fallback, tray glyph on the older icon font, the installer.
@@ -32,7 +33,6 @@
 - Tray menu in the dark theme. The Win32 menu follows the light theme only.
 - Battery level in the tray icon itself, for a device of the user's choice.
 - The language without a restart.
-- Set a device as the default audio output.
 - Second language pass by a native English speaker.
 
 ## Distribution

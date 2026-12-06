@@ -21,8 +21,14 @@ internal static class AudioConnection
     /// <summary>Instance identifier of the device node a kernel streaming filter belongs to.</summary>
     private static readonly PropertyKey DeviceInstanceId = new(new Guid("78C34FC8-104A-4ACA-9EA4-524D52996E57"), 256);
 
+    private const int Render = 0;
+    private const int Capture = 1;
     private const int AllDataFlows = 2;
+    private const int ActiveState = 0x01;
     private const int AllStates = 0x0F;
+    private const int RoleConsole = 0;
+    private const int RoleMultimedia = 1;
+    private const int RoleCommunications = 2;
     private const int ClsCtxAll = 23;
     private const int StorageRead = 0;
     private const ushort VariantString = 31;
@@ -49,6 +55,48 @@ internal static class AudioConnection
         return sent;
     }
 
+    /// <summary>
+    /// Makes the device the default for sound and for calls, as choosing it in the sound
+    /// settings does: its stereo output for everything, its hands-free output and microphone
+    /// for calls. True when Windows took the output for sound.
+    ///
+    /// Windows has no public call for this. <c>IPolicyConfig</c> is the interface its own
+    /// sound settings use; it has kept its place since Windows 7, and SoundSwitch and
+    /// EarTrumpet rely on it. Not tried on a device here.
+    /// </summary>
+    public static bool MakeDefault(IReadOnlySet<string> nodes)
+    {
+        try
+        {
+            var outputs = Endpoints(nodes, Render);
+            if (outputs.Count == 0)
+            {
+                return false;
+            }
+
+            // Windows 11 may join both profiles in one endpoint; then it takes every role.
+            var music = outputs.Where(output => !output.HandsFree).Select(output => output.Id).FirstOrDefault() ?? outputs[0].Id;
+            var calls = outputs.Where(output => output.HandsFree).Select(output => output.Id).FirstOrDefault() ?? music;
+            var policy = (IPolicyConfig)new PolicyConfigClient();
+            var done = policy.SetDefaultEndpoint(music, RoleConsole) >= 0;
+            done &= policy.SetDefaultEndpoint(music, RoleMultimedia) >= 0;
+            _ = policy.SetDefaultEndpoint(calls, RoleCommunications);
+
+            // The microphone only for calls: as the default for everything it would pull
+            // the headphones into hands-free sound whenever any program listened.
+            if (Endpoints(nodes, Capture).Select(input => input.Id).FirstOrDefault() is { } microphone)
+            {
+                _ = policy.SetDefaultEndpoint(microphone, RoleCommunications);
+            }
+
+            return done;
+        }
+        catch (Exception exception) when (exception is COMException or InvalidCastException)
+        {
+            return false;
+        }
+    }
+
     private static List<IKsControl> Filters(IReadOnlySet<string> nodes) =>
         [.. Enumerate().Where(filter => nodes.Contains(filter.Node)).Select(filter => filter.Control)];
 
@@ -66,19 +114,12 @@ internal static class AudioConnection
                 return filters;
             }
 
-            var topologyId = typeof(IDeviceTopology).GUID;
             var controlId = typeof(IKsControl).GUID;
             for (uint index = 0; index < count; index++)
             {
-                // Endpoint → its topology → the first connector → the filter on the other side.
                 if (endpoints.Item(index, out var endpoint) < 0
-                    || endpoint.Activate(ref topologyId, ClsCtxAll, 0, out var topology) < 0
-                    || ((IDeviceTopology)topology).GetConnector(0, out var connector) < 0
-                    || connector.GetDeviceIdConnectedTo(out var filterId) < 0
+                    || Filter(enumerator, endpoint) is not (var filterId, var filter, var node)
                     || !seen.Add(filterId)
-                    || enumerator.GetDevice(filterId, out var filter) < 0
-                    || ReadString(filter, DeviceInstanceId) is not { Length: > 0 } node
-                    || !node.StartsWith("BTH", StringComparison.OrdinalIgnoreCase)
                     || filter.Activate(ref controlId, ClsCtxAll, 0, out var control) < 0)
                 {
                     continue;
@@ -93,6 +134,57 @@ internal static class AudioConnection
         }
 
         return filters;
+    }
+
+    /// <summary>
+    /// The active endpoints of the device in one direction, with whether each is the
+    /// hands-free one.
+    /// </summary>
+    private static List<(string Id, bool HandsFree)> Endpoints(IReadOnlySet<string> nodes, int flow)
+    {
+        var found = new List<(string, bool)>();
+        var enumerator = (IMMDeviceEnumerator)new MMDeviceEnumerator();
+        if (enumerator.EnumAudioEndpoints(flow, ActiveState, out var endpoints) < 0
+            || endpoints.GetCount(out var count) < 0)
+        {
+            return found;
+        }
+
+        for (uint index = 0; index < count; index++)
+        {
+            if (endpoints.Item(index, out var endpoint) < 0
+                || endpoint.GetId(out var id) < 0
+                || Filter(enumerator, endpoint) is not (_, _, var node)
+                || !nodes.Contains(node))
+            {
+                continue;
+            }
+
+            found.Add((id, node.StartsWith("BTHHFENUM", StringComparison.OrdinalIgnoreCase)));
+        }
+
+        return found;
+    }
+
+    /// <summary>
+    /// The Bluetooth kernel streaming filter behind an endpoint: endpoint → its topology →
+    /// the first connector → the filter on the other side, with the device node it belongs
+    /// to. Null for an endpoint that is not Bluetooth.
+    /// </summary>
+    private static (string Id, IMMDevice Filter, string Node)? Filter(IMMDeviceEnumerator enumerator, IMMDevice endpoint)
+    {
+        var topologyId = typeof(IDeviceTopology).GUID;
+        if (endpoint.Activate(ref topologyId, ClsCtxAll, 0, out var topology) < 0
+            || ((IDeviceTopology)topology).GetConnector(0, out var connector) < 0
+            || connector.GetDeviceIdConnectedTo(out var filterId) < 0
+            || enumerator.GetDevice(filterId, out var filter) < 0
+            || ReadString(filter, DeviceInstanceId) is not { Length: > 0 } node
+            || !node.StartsWith("BTH", StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        return (filterId, filter, node);
     }
 
     private static string? ReadString(IMMDevice device, PropertyKey key)
@@ -245,6 +337,57 @@ internal static class AudioConnection
 
         [PreserveSig]
         int GetDeviceIdConnectedTo([MarshalAs(UnmanagedType.LPWStr)] out string id);
+    }
+
+    [ComImport]
+    [Guid("870AF99C-171D-4F9E-AF0D-E63DF40C2BC9")]
+    private class PolicyConfigClient;
+
+    /// <summary>
+    /// The interface of Windows' sound settings, outside the public interface. Only
+    /// <see cref="SetDefaultEndpoint"/> is called; the methods before it hold their places
+    /// in the table.
+    /// </summary>
+    [ComImport]
+    [Guid("F8679F50-850A-41CF-9C72-430F290290C8")]
+    [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    private interface IPolicyConfig
+    {
+        [PreserveSig]
+        int GetMixFormat(nint id, nint format);
+
+        [PreserveSig]
+        int GetDeviceFormat(nint id, int useDefault, nint format);
+
+        [PreserveSig]
+        int ResetDeviceFormat(nint id);
+
+        [PreserveSig]
+        int SetDeviceFormat(nint id, nint endpointFormat, nint mixFormat);
+
+        [PreserveSig]
+        int GetProcessingPeriod(nint id, int useDefault, nint defaultPeriod, nint minimumPeriod);
+
+        [PreserveSig]
+        int SetProcessingPeriod(nint id, nint period);
+
+        [PreserveSig]
+        int GetShareMode(nint id, nint mode);
+
+        [PreserveSig]
+        int SetShareMode(nint id, nint mode);
+
+        [PreserveSig]
+        int GetPropertyValue(nint id, nint key, nint value);
+
+        [PreserveSig]
+        int SetPropertyValue(nint id, nint key, nint value);
+
+        [PreserveSig]
+        int SetDefaultEndpoint([MarshalAs(UnmanagedType.LPWStr)] string id, int role);
+
+        [PreserveSig]
+        int SetEndpointVisibility([MarshalAs(UnmanagedType.LPWStr)] string id, int visible);
     }
 
     [ComImport]
