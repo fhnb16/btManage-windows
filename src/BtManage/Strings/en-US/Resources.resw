@@ -70,6 +70,8 @@
   <data name="SectionInfo" xml:space="preserve"><value>Details</value></data>
   <data name="InfoType" xml:space="preserve"><value>Type</value></data>
   <data name="InfoModel" xml:space="preserve"><value>Model</value></data>
+  <data name="InfoModelNumber" xml:space="preserve"><value>Model number</value></data>
+  <data name="InfoFirmware" xml:space="preserve"><value>Firmware</value></data>
   <data name="InfoAddress" xml:space="preserve"><value>Address</value></data>
   <data name="InfoTransport" xml:space="preserve"><value>Link</value></data>
   <data name="TransportClassic" xml:space="preserve"><value>Bluetooth Classic</value></data>
@@ -240,4 +242,284 @@
   <data name="ConsoleTplAtName" xml:space="preserve"><value>AT+NAME?</value></data>
   <data name="ConsoleTplAtBattery" xml:space="preserve"><value>AT+CBC, battery</value></data>
   <data name="ConsoleTplFastPairRing" xml:space="preserve"><value>Fast Pair: ring the earbuds</value></data>
+  <data name="MakerSection" xml:space="preserve"><value>Headphone settings</value></data>
+  <data name="MakerUntested" xml:space="preserve"><value>Not tried on these headphones yet: a setting may not take.</value></data>
+  <data name="MakerNoLink" xml:space="preserve"><value>Windows cannot open this maker&apos;s channel (L2CAP).</value></data>
+  <data name="MakerBand_hz" xml:space="preserve"><value>{0} Hz</value></data>
+  <data name="MakerBand_khz" xml:space="preserve"><value>{0} kHz</value></data>
+  <data name="MakerBand_place" xml:space="preserve"><value>Band {0}</value></data>
+  <data name="MakerKey_adaptive_level" xml:space="preserve"><value>Adaptive audio level</value></data>
+  <data name="MakerKey_adaptive_noise_cancellation" xml:space="preserve"><value>Adaptive noise cancellation</value></data>
+  <data name="MakerKey_adaptive_sound" xml:space="preserve"><value>Adaptive sound</value></data>
+  <data name="MakerKey_adaptive_volume" xml:space="preserve"><value>Adaptive volume</value></data>
+  <data name="MakerKey_allow_off" xml:space="preserve"><value>Allow noise control off</value></data>
+  <data name="MakerKey_ambient_level" xml:space="preserve"><value>Ambient sound level</value></data>
+  <data name="MakerKey_ambient_sound" xml:space="preserve"><value>Ambient sound</value></data>
+  <data name="MakerKey_aptx_lossless" xml:space="preserve"><value>aptX Lossless</value></data>
+  <data name="MakerKey_audio_limiter" xml:space="preserve"><value>Audio limiter</value></data>
+  <data name="MakerKey_auto_answer" xml:space="preserve"><value>Answer calls automatically</value></data>
+  <data name="MakerKey_auto_compensation" xml:space="preserve"><value>Noise cancellation fitted to the ears</value></data>
+  <data name="MakerKey_auto_mute" xml:space="preserve"><value>Mute the microphone when taken off</value></data>
+  <data name="MakerKey_auto_off" xml:space="preserve"><value>Turn off by itself</value></data>
+  <data name="MakerKey_auto_pause" xml:space="preserve"><value>Pause when taken off</value></data>
+  <data name="MakerKey_auto_sides" xml:space="preserve"><value>Find left and right by themselves</value></data>
+  <data name="MakerKey_auto_sleep" xml:space="preserve"><value>Sleep when idle</value></data>
+  <data name="MakerKey_awareness_mode" xml:space="preserve"><value>Awareness</value></data>
+  <data name="MakerKey_balance" xml:space="preserve"><value>Balance</value></data>
+  <data name="MakerKey_bass_boost" xml:space="preserve"><value>Bass boost</value></data>
+  <data name="MakerKey_bass_level" xml:space="preserve"><value>Bass</value></data>
+  <data name="MakerKey_battery_protection" xml:space="preserve"><value>Battery protection</value></data>
+  <data name="MakerKey_boom_answer" xml:space="preserve"><value>Answer by lowering the microphone</value></data>
+  <data name="MakerKey_busy_light" xml:space="preserve"><value>Busy light</value></data>
+  <data name="MakerKey_button_action" xml:space="preserve"><value>Button</value></data>
+  <data name="MakerKey_call_controls" xml:space="preserve"><value>Press in a call</value></data>
+  <data name="MakerKey_call_noise_reduction" xml:space="preserve"><value>Noise reduction in calls</value></data>
+  <data name="MakerKey_call_pickup" xml:space="preserve"><value>Call microphone</value></data>
+  <data name="MakerKey_case_tones" xml:space="preserve"><value>Case sounds</value></data>
+  <data name="MakerKey_clear_bass" xml:space="preserve"><value>Clear Bass</value></data>
+  <data name="MakerKey_comfort_call" xml:space="preserve"><value>Comfort call</value></data>
+  <data name="MakerKey_comfort_mode" xml:space="preserve"><value>Comfort mode</value></data>
+  <data name="MakerKey_connection_mode" xml:space="preserve"><value>Connection</value></data>
+  <data name="MakerKey_conversation_awareness" xml:space="preserve"><value>Conversation awareness</value></data>
+  <data name="MakerKey_conversation_detection" xml:space="preserve"><value>Conversation detection</value></data>
+  <data name="MakerKey_crown_reversed" xml:space="preserve"><value>Digital crown reversed</value></data>
+  <data name="MakerKey_cycle_adaptive" xml:space="preserve"><value>Press and hold: adaptive</value></data>
+  <data name="MakerKey_cycle_noise_cancellation" xml:space="preserve"><value>Press and hold: noise cancellation</value></data>
+  <data name="MakerKey_cycle_off" xml:space="preserve"><value>Press and hold: off</value></data>
+  <data name="MakerKey_cycle_transparency" xml:space="preserve"><value>Press and hold: transparency</value></data>
+  <data name="MakerKey_dac_gain" xml:space="preserve"><value>Output gain</value></data>
+  <data name="MakerKey_desktop_mode" xml:space="preserve"><value>Desktop mode</value></data>
+  <data name="MakerKey_dolby_atmos" xml:space="preserve"><value>Dolby Atmos</value></data>
+  <data name="MakerKey_double_tap" xml:space="preserve"><value>Double tap</value></data>
+  <data name="MakerKey_double_tap_left" xml:space="preserve"><value>Double tap, left</value></data>
+  <data name="MakerKey_double_tap_right" xml:space="preserve"><value>Double tap, right</value></data>
+  <data name="MakerKey_double_tap_volume" xml:space="preserve"><value>Double tap for volume</value></data>
+  <data name="MakerKey_drop_detection" xml:space="preserve"><value>Drop detection</value></data>
+  <data name="MakerKey_dynamic_eq" xml:space="preserve"><value>Dynamic equalizer</value></data>
+  <data name="MakerKey_ear_detection" xml:space="preserve"><value>Ear detection</value></data>
+  <data name="MakerKey_ear_tips" xml:space="preserve"><value>Ear tips</value></data>
+  <data name="MakerKey_eco_mode" xml:space="preserve"><value>Eco mode</value></data>
+  <data name="MakerKey_environment_detection" xml:space="preserve"><value>Environment detection</value></data>
+  <data name="MakerKey_eq_custom" xml:space="preserve"><value>Custom equalizer</value></data>
+  <data name="MakerKey_eq_high" xml:space="preserve"><value>Equalizer: high</value></data>
+  <data name="MakerKey_eq_high_middle" xml:space="preserve"><value>Equalizer: high middle</value></data>
+  <data name="MakerKey_eq_low" xml:space="preserve"><value>Equalizer: low</value></data>
+  <data name="MakerKey_eq_low_middle" xml:space="preserve"><value>Equalizer: low middle</value></data>
+  <data name="MakerKey_eq_middle" xml:space="preserve"><value>Equalizer: middle</value></data>
+  <data name="MakerKey_eq_preset" xml:space="preserve"><value>Equalizer</value></data>
+  <data name="MakerKey_focus_on_voice" xml:space="preserve"><value>Focus on voice</value></data>
+  <data name="MakerKey_game_mode" xml:space="preserve"><value>Game mode</value></data>
+  <data name="MakerKey_hd_calls" xml:space="preserve"><value>HD calls</value></data>
+  <data name="MakerKey_head_gestures" xml:space="preserve"><value>Head gestures</value></data>
+  <data name="MakerKey_head_tracking" xml:space="preserve"><value>Head tracking</value></data>
+  <data name="MakerKey_hearing_enhancement" xml:space="preserve"><value>Hearing enhancement</value></data>
+  <data name="MakerKey_high_quality_audio" xml:space="preserve"><value>High-quality audio</value></data>
+  <data name="MakerKey_hold" xml:space="preserve"><value>Touch and hold</value></data>
+  <data name="MakerKey_hold_duration" xml:space="preserve"><value>Press and hold duration</value></data>
+  <data name="MakerKey_hold_left" xml:space="preserve"><value>Touch and hold, left</value></data>
+  <data name="MakerKey_hold_right" xml:space="preserve"><value>Touch and hold, right</value></data>
+  <data name="MakerKey_in_ear_tone" xml:space="preserve"><value>Sound when put in</value></data>
+  <data name="MakerKey_knock_detection" xml:space="preserve"><value>Knock detection</value></data>
+  <data name="MakerKey_ldac" xml:space="preserve"><value>LDAC</value></data>
+  <data name="MakerKey_le_audio" xml:space="preserve"><value>LE Audio (the headphones restart)</value></data>
+  <data name="MakerKey_lights" xml:space="preserve"><value>Lights</value></data>
+  <data name="MakerKey_long_hold_left" xml:space="preserve"><value>Long hold, left</value></data>
+  <data name="MakerKey_long_hold_right" xml:space="preserve"><value>Long hold, right</value></data>
+  <data name="MakerKey_long_press_volume" xml:space="preserve"><value>Volume by long press</value></data>
+  <data name="MakerKey_loudness" xml:space="preserve"><value>Loudness</value></data>
+  <data name="MakerKey_low_battery_prompt" xml:space="preserve"><value>Low battery prompt</value></data>
+  <data name="MakerKey_low_latency" xml:space="preserve"><value>Low latency</value></data>
+  <data name="MakerKey_mic_noise_reduction" xml:space="preserve"><value>Microphone noise reduction</value></data>
+  <data name="MakerKey_microphone" xml:space="preserve"><value>Microphone</value></data>
+  <data name="MakerKey_mono_audio" xml:space="preserve"><value>Mono audio</value></data>
+  <data name="MakerKey_movie_mode" xml:space="preserve"><value>Movie mode</value></data>
+  <data name="MakerKey_multipoint" xml:space="preserve"><value>Two devices at once</value></data>
+  <data name="MakerKey_music_mode" xml:space="preserve"><value>Sound mode</value></data>
+  <data name="MakerKey_noise_cancellation" xml:space="preserve"><value>Noise cancellation</value></data>
+  <data name="MakerKey_noise_cancellation_level" xml:space="preserve"><value>Noise cancelling strength</value></data>
+  <data name="MakerKey_noise_mode" xml:space="preserve"><value>Noise control</value></data>
+  <data name="MakerKey_noise_scene" xml:space="preserve"><value>Noise cancelling scene</value></data>
+  <data name="MakerKey_one_bud_anc" xml:space="preserve"><value>Noise control with one earbud</value></data>
+  <data name="MakerKey_open_ear_tips" xml:space="preserve"><value>Open ear tips</value></data>
+  <data name="MakerKey_personalized_volume" xml:space="preserve"><value>Personalized volume</value></data>
+  <data name="MakerKey_podcast_mode" xml:space="preserve"><value>Podcast mode</value></data>
+  <data name="MakerKey_power_saving" xml:space="preserve"><value>Power saving</value></data>
+  <data name="MakerKey_press_speed" xml:space="preserve"><value>Press speed</value></data>
+  <data name="MakerKey_privacy_mode" xml:space="preserve"><value>Privacy mode</value></data>
+  <data name="MakerKey_rapid_mode" xml:space="preserve"><value>Rapid mode (with the adapter)</value></data>
+  <data name="MakerKey_rest_reminder" xml:space="preserve"><value>Rest reminders</value></data>
+  <data name="MakerKey_sharing_detection" xml:space="preserve"><value>Sharing detection</value></data>
+  <data name="MakerKey_sidetone" xml:space="preserve"><value>Own voice in calls</value></data>
+  <data name="MakerKey_sidetone_level" xml:space="preserve"><value>Own voice level</value></data>
+  <data name="MakerKey_single_tap_left" xml:space="preserve"><value>Single tap, left</value></data>
+  <data name="MakerKey_single_tap_right" xml:space="preserve"><value>Single tap, right</value></data>
+  <data name="MakerKey_sleep_detection" xml:space="preserve"><value>Pause when falling asleep</value></data>
+  <data name="MakerKey_sleep_mode" xml:space="preserve"><value>Sleep mode</value></data>
+  <data name="MakerKey_smart_charging" xml:space="preserve"><value>Smart charging</value></data>
+  <data name="MakerKey_sound_effect" xml:space="preserve"><value>Sound effect</value></data>
+  <data name="MakerKey_sound_leak_compensation" xml:space="preserve"><value>Sound leak compensation</value></data>
+  <data name="MakerKey_sound_leakage_reduction" xml:space="preserve"><value>Sound leakage reduction</value></data>
+  <data name="MakerKey_spatial_audio" xml:space="preserve"><value>Spatial audio</value></data>
+  <data name="MakerKey_speak_to_chat" xml:space="preserve"><value>Speak to chat</value></data>
+  <data name="MakerKey_speech_perception" xml:space="preserve"><value>Speech perception</value></data>
+  <data name="MakerKey_surround_sound" xml:space="preserve"><value>3D sound</value></data>
+  <data name="MakerKey_swap_channels" xml:space="preserve"><value>Swap left and right</value></data>
+  <data name="MakerKey_tap_sensitivity" xml:space="preserve"><value>Tap sensitivity</value></data>
+  <data name="MakerKey_tap_to_mute" xml:space="preserve"><value>Tap to mute calls</value></data>
+  <data name="MakerKey_tone_volume" xml:space="preserve"><value>Tone volume</value></data>
+  <data name="MakerKey_touch_controls" xml:space="preserve"><value>Touch controls</value></data>
+  <data name="MakerKey_touch_lock" xml:space="preserve"><value>Touch lock</value></data>
+  <data name="MakerKey_touch_tone" xml:space="preserve"><value>Touch tone</value></data>
+  <data name="MakerKey_transparency_level" xml:space="preserve"><value>Transparency level</value></data>
+  <data name="MakerKey_transparency_pause" xml:space="preserve"><value>Pause music in transparency</value></data>
+  <data name="MakerKey_triple_tap" xml:space="preserve"><value>Triple tap</value></data>
+  <data name="MakerKey_triple_tap_left" xml:space="preserve"><value>Triple tap, left</value></data>
+  <data name="MakerKey_triple_tap_right" xml:space="preserve"><value>Triple tap, right</value></data>
+  <data name="MakerKey_upscaling" xml:space="preserve"><value>Upscaling (DSEE)</value></data>
+  <data name="MakerKey_vibration" xml:space="preserve"><value>Vibration</value></data>
+  <data name="MakerKey_vocal_enhancement" xml:space="preserve"><value>Vocal enhancement</value></data>
+  <data name="MakerKey_voice_content" xml:space="preserve"><value>Voice content mode</value></data>
+  <data name="MakerKey_voice_control" xml:space="preserve"><value>Voice control</value></data>
+  <data name="MakerKey_voice_guidance" xml:space="preserve"><value>Voice guidance</value></data>
+  <data name="MakerKey_volume_boost_in_noise" xml:space="preserve"><value>Louder in noise</value></data>
+  <data name="MakerKey_volume_eq" xml:space="preserve"><value>Volume EQ</value></data>
+  <data name="MakerKey_volume_limit" xml:space="preserve"><value>Volume limit</value></data>
+  <data name="MakerKey_volume_notifications" xml:space="preserve"><value>Low volume notices</value></data>
+  <data name="MakerKey_volume_swipe" xml:space="preserve"><value>Swipe for volume</value></data>
+  <data name="MakerKey_volume_swipe_length" xml:space="preserve"><value>Volume swipe interval</value></data>
+  <data name="MakerKey_wind_noise_reduction" xml:space="preserve"><value>Wind noise reduction</value></data>
+  <data name="MakerOption_acoustic" xml:space="preserve"><value>Acoustic</value></data>
+  <data name="MakerOption_airplane" xml:space="preserve"><value>Airplane</value></data>
+  <data name="MakerOption_ambient" xml:space="preserve"><value>Ambient sound</value></data>
+  <data name="MakerOption_automatic" xml:space="preserve"><value>Automatic</value></data>
+  <data name="MakerOption_balanced" xml:space="preserve"><value>Balanced</value></data>
+  <data name="MakerOption_bass_boost" xml:space="preserve"><value>Bass boost</value></data>
+  <data name="MakerOption_bass_booster" xml:space="preserve"><value>Bass boost</value></data>
+  <data name="MakerOption_bass_reducer" xml:space="preserve"><value>Less bass</value></data>
+  <data name="MakerOption_bold" xml:space="preserve"><value>Bold</value></data>
+  <data name="MakerOption_bright" xml:space="preserve"><value>Bright</value></data>
+  <data name="MakerOption_clarity" xml:space="preserve"><value>Clarity</value></data>
+  <data name="MakerOption_classical" xml:space="preserve"><value>Classical</value></data>
+  <data name="MakerOption_clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="MakerOption_club" xml:space="preserve"><value>Club</value></data>
+  <data name="MakerOption_comfort" xml:space="preserve"><value>Comfort</value></data>
+  <data name="MakerOption_commuting" xml:space="preserve"><value>Commuting</value></data>
+  <data name="MakerOption_concert_hall" xml:space="preserve"><value>Concert hall</value></data>
+  <data name="MakerOption_custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="MakerOption_dance" xml:space="preserve"><value>Dance</value></data>
+  <data name="MakerOption_db" xml:space="preserve"><value>{0} dB</value></data>
+  <data name="MakerOption_deep" xml:space="preserve"><value>Deep</value></data>
+  <data name="MakerOption_default" xml:space="preserve"><value>Default</value></data>
+  <data name="MakerOption_detail_clarity" xml:space="preserve"><value>Detail and clarity</value></data>
+  <data name="MakerOption_director" xml:space="preserve"><value>Director</value></data>
+  <data name="MakerOption_dynamic" xml:space="preserve"><value>Dynamic</value></data>
+  <data name="MakerOption_ear_adaptive" xml:space="preserve"><value>Fitted to your ears</value></data>
+  <data name="MakerOption_edm" xml:space="preserve"><value>EDM</value></data>
+  <data name="MakerOption_electronic" xml:space="preserve"><value>Electronic</value></data>
+  <data name="MakerOption_excited" xml:space="preserve"><value>Excited</value></data>
+  <data name="MakerOption_fixed" xml:space="preserve"><value>Fixed</value></data>
+  <data name="MakerOption_flat" xml:space="preserve"><value>Flat</value></data>
+  <data name="MakerOption_full" xml:space="preserve"><value>Full</value></data>
+  <data name="MakerOption_gaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="MakerOption_hard" xml:space="preserve"><value>Hard</value></data>
+  <data name="MakerOption_head_tracking" xml:space="preserve"><value>Head tracking</value></data>
+  <data name="MakerOption_heavy" xml:space="preserve"><value>Heavy</value></data>
+  <data name="MakerOption_heavy_bass" xml:space="preserve"><value>Heavy bass</value></data>
+  <data name="MakerOption_high" xml:space="preserve"><value>High</value></data>
+  <data name="MakerOption_hip_hop" xml:space="preserve"><value>Hip-hop</value></data>
+  <data name="MakerOption_hiphop" xml:space="preserve"><value>Hip-hop</value></data>
+  <data name="MakerOption_home" xml:space="preserve"><value>Home</value></data>
+  <data name="MakerOption_immersive" xml:space="preserve"><value>Immersive</value></data>
+  <data name="MakerOption_indoor" xml:space="preserve"><value>Indoors</value></data>
+  <data name="MakerOption_jazz" xml:space="preserve"><value>Jazz</value></data>
+  <data name="MakerOption_left" xml:space="preserve"><value>Left</value></data>
+  <data name="MakerOption_less_noise" xml:space="preserve"><value>Less noise</value></data>
+  <data name="MakerOption_light" xml:space="preserve"><value>Light</value></data>
+  <data name="MakerOption_light_bass" xml:space="preserve"><value>Light bass</value></data>
+  <data name="MakerOption_lively" xml:space="preserve"><value>Lively</value></data>
+  <data name="MakerOption_longer" xml:space="preserve"><value>Longer</value></data>
+  <data name="MakerOption_longest" xml:space="preserve"><value>Longest</value></data>
+  <data name="MakerOption_lounge" xml:space="preserve"><value>Lounge</value></data>
+  <data name="MakerOption_low" xml:space="preserve"><value>Low</value></data>
+  <data name="MakerOption_low_latency" xml:space="preserve"><value>Low latency</value></data>
+  <data name="MakerOption_main" xml:space="preserve"><value>Main</value></data>
+  <data name="MakerOption_medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="MakerOption_mellow" xml:space="preserve"><value>Mellow</value></data>
+  <data name="MakerOption_memory_foam" xml:space="preserve"><value>Memory foam</value></data>
+  <data name="MakerOption_minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="MakerOption_moderate" xml:space="preserve"><value>Moderate</value></data>
+  <data name="MakerOption_more_bass" xml:space="preserve"><value>More bass</value></data>
+  <data name="MakerOption_more_noise" xml:space="preserve"><value>More noise</value></data>
+  <data name="MakerOption_more_treble" xml:space="preserve"><value>More treble</value></data>
+  <data name="MakerOption_movie" xml:space="preserve"><value>Movie</value></data>
+  <data name="MakerOption_music" xml:space="preserve"><value>Music</value></data>
+  <data name="MakerOption_natural" xml:space="preserve"><value>Natural</value></data>
+  <data name="MakerOption_nc_high" xml:space="preserve"><value>Noise cancellation, high</value></data>
+  <data name="MakerOption_noise_cancellation_high" xml:space="preserve"><value>Noise cancellation, high</value></data>
+  <data name="MakerOption_nc_low" xml:space="preserve"><value>Noise cancellation, low</value></data>
+  <data name="MakerOption_noise_cancellation_low" xml:space="preserve"><value>Noise cancellation, low</value></data>
+  <data name="MakerOption_nc_mid" xml:space="preserve"><value>Noise cancellation, medium</value></data>
+  <data name="MakerOption_noise_cancellation_mid" xml:space="preserve"><value>Noise cancellation, medium</value></data>
+  <data name="MakerOption_neutral" xml:space="preserve"><value>Neutral</value></data>
+  <data name="MakerOption_never" xml:space="preserve"><value>Never</value></data>
+  <data name="MakerOption_next_track" xml:space="preserve"><value>Next track</value></data>
+  <data name="MakerOption_noise_cancellation_off" xml:space="preserve"><value>Noise cancellation off</value></data>
+  <data name="MakerOption_noise_control" xml:space="preserve"><value>Noise control</value></data>
+  <data name="MakerOption_noisy" xml:space="preserve"><value>Noisy place</value></data>
+  <data name="MakerOption_none" xml:space="preserve"><value>Nothing</value></data>
+  <data name="MakerOption_normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="MakerOption_outdoor" xml:space="preserve"><value>Outdoors</value></data>
+  <data name="MakerOption_pass_through" xml:space="preserve"><value>Pass-through</value></data>
+  <data name="MakerOption_pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="MakerOption_pause_and_resume" xml:space="preserve"><value>Pause and resume</value></data>
+  <data name="MakerOption_play_pause" xml:space="preserve"><value>Play and pause</value></data>
+  <data name="MakerOption_podcast" xml:space="preserve"><value>Podcast</value></data>
+  <data name="MakerOption_pop" xml:space="preserve"><value>Pop</value></data>
+  <data name="MakerOption_preset" xml:space="preserve"><value>Preset {0}</value></data>
+  <data name="MakerOption_press_once_to_mute" xml:space="preserve"><value>Once to mute, twice to hang up</value></data>
+  <data name="MakerOption_press_twice_to_mute" xml:space="preserve"><value>Once to hang up, twice to mute</value></data>
+  <data name="MakerOption_previous_track" xml:space="preserve"><value>Previous track</value></data>
+  <data name="MakerOption_punchy" xml:space="preserve"><value>Punchy</value></data>
+  <data name="MakerOption_r_and_b" xml:space="preserve"><value>R&amp;B</value></data>
+  <data name="MakerOption_relaxed" xml:space="preserve"><value>Relaxed</value></data>
+  <data name="MakerOption_right" xml:space="preserve"><value>Right</value></data>
+  <data name="MakerOption_rock" xml:space="preserve"><value>Rock</value></data>
+  <data name="MakerOption_shooter_games" xml:space="preserve"><value>Shooter games</value></data>
+  <data name="MakerOption_shorter" xml:space="preserve"><value>Shorter</value></data>
+  <data name="MakerOption_shortest" xml:space="preserve"><value>Shortest</value></data>
+  <data name="MakerOption_silicone" xml:space="preserve"><value>Silicone</value></data>
+  <data name="MakerOption_slower" xml:space="preserve"><value>Slower</value></data>
+  <data name="MakerOption_slowest" xml:space="preserve"><value>Slowest</value></data>
+  <data name="MakerOption_smart" xml:space="preserve"><value>Smart</value></data>
+  <data name="MakerOption_soft" xml:space="preserve"><value>Soft</value></data>
+  <data name="MakerOption_sound_by_luca" xml:space="preserve"><value>Sound by Luca</value></data>
+  <data name="MakerOption_sound_quality" xml:space="preserve"><value>Sound quality</value></data>
+  <data name="MakerOption_speech" xml:space="preserve"><value>Speech</value></data>
+  <data name="MakerOption_spotify" xml:space="preserve"><value>Spotify</value></data>
+  <data name="MakerOption_stable_connection" xml:space="preserve"><value>Stable connection</value></data>
+  <data name="MakerOption_strong" xml:space="preserve"><value>Strong</value></data>
+  <data name="MakerOption_studio" xml:space="preserve"><value>Studio</value></data>
+  <data name="MakerOption_surroundings" xml:space="preserve"><value>Surroundings</value></data>
+  <data name="MakerOption_talk_thru" xml:space="preserve"><value>TalkThru</value></data>
+  <data name="MakerOption_tones" xml:space="preserve"><value>Tones</value></data>
+  <data name="MakerOption_tones_and_voice" xml:space="preserve"><value>Tones and voice</value></data>
+  <data name="MakerOption_track_control" xml:space="preserve"><value>Tracks</value></data>
+  <data name="MakerOption_traffic" xml:space="preserve"><value>Traffic</value></data>
+  <data name="MakerOption_transparency_high" xml:space="preserve"><value>Transparency, high</value></data>
+  <data name="MakerOption_transparency_low" xml:space="preserve"><value>Transparency, low</value></data>
+  <data name="MakerOption_traveling" xml:space="preserve"><value>Travelling</value></data>
+  <data name="MakerOption_treble_boost" xml:space="preserve"><value>Treble boost</value></data>
+  <data name="MakerOption_ultra" xml:space="preserve"><value>Ultra</value></data>
+  <data name="MakerOption_user" xml:space="preserve"><value>User {0}</value></data>
+  <data name="MakerOption_vocal" xml:space="preserve"><value>Vocal</value></data>
+  <data name="MakerOption_vocal_boost" xml:space="preserve"><value>Vocal boost</value></data>
+  <data name="MakerOption_vocal_booster" xml:space="preserve"><value>Vocal boost</value></data>
+  <data name="MakerOption_voice" xml:space="preserve"><value>Voice</value></data>
+  <data name="MakerOption_voice_assistant" xml:space="preserve"><value>Voice assistant</value></data>
+  <data name="MakerOption_voice_boost" xml:space="preserve"><value>Voice boost</value></data>
+  <data name="MakerOption_voice_focus" xml:space="preserve"><value>Voice focus</value></data>
+  <data name="MakerOption_volume_control" xml:space="preserve"><value>Volume</value></data>
+  <data name="MakerOption_volume_down" xml:space="preserve"><value>Volume down</value></data>
+  <data name="MakerOption_volume_up" xml:space="preserve"><value>Volume up</value></data>
+  <data name="MakerOption_wind" xml:space="preserve"><value>Wind</value></data>
 </root>

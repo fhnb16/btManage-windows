@@ -7,6 +7,8 @@
 - The update button reads "Try again" after a failed check or installation, and does that.
 - The developer console (0.6.0, `ConsoleWindow.cs`, `Bluetooth/DeviceConsole.cs`), written without a build: GATT on a Bluetooth LE mouse (connect lists the characteristics, read 2A19, subscribe), a serial module on SPP with AT commands, the Fast Pair ring on Fast Pair earbuds. The window follows the theme and backdrop; the log stays scrolled to its end.
 
+- Headphone settings over the maker's channel (0.8.0, `Bluetooth/VendorLinks.cs`, `MainWindow.Maker.cs`, `MakerText.cs`), built, never run. To try with any supported pair: the channel opens by itself once the headphones connect; the card shows the settings with the current values; a change takes; sliders send once they rest; the card goes grey when the headphones leave and comes back when they return. A model whose service record Windows does not list cannot be opened (the core's fallback is a bare channel number, which Windows cannot dial). GATT makers (some Baseus, QCY, Skullcandy) need a look at whether Windows wants the LE device paired first.
+
 - Connect and disconnect of audio devices (`Bluetooth/AudioConnection.cs`). Finding the audio filters is checked; sending the request is not.
 - "Use for sound" (0.7.0, `AudioConnection.MakeDefault`): the stereo output becomes the default for sound, the hands-free output and microphone the default for calls, through `IPolicyConfig`, which is outside the public interface. Built, not run. To try: the sound flyout shows the headphones as the output afterwards; a call in Teams uses their microphone; on Windows 11 with one joined endpoint per headset, that one takes every role.
 - Removing a pairing.
@@ -21,7 +23,7 @@
 
 - Audio codec in use. Windows gives applications no way to ask; the only known route is tracing the Bluetooth audio driver, which needs administrator rights.
 - AirPods controls: noise control, conversation awareness, ear detection, levels in steps of 1 %. These go over AAP on L2CAP, which Windows applications cannot open without a kernel driver. The packets themselves are in the core (`apple::aap`), as Android and Linux use them. The way to it: a KMDF Bluetooth profile driver (the shape of Microsoft's `bthecho` sample) that binds to the AirPods' AAP service entry, opens L2CAP PSM 0x1001 with BRBs and hands packets to the application through an IOCTL interface. It needs the WDK, and either Microsoft's attestation signing (an EV certificate and a Partner Center account) or test-signing mode on each computer.
-- Noise control of other makers' earbuds over RFCOMM, which Windows applications can open (`RfcommDeviceService`): Samsung Galaxy Buds, Sony, Soundcore, Nothing. Each protocol goes into the core, so Android uses the same code; each needs a pair of those earbuds to be tried on. Earbuds of the cheaper makers (HOCO and the like) have no public description of their protocol, and many have no way to switch noise control from a phone or computer at all.
+- Headphones of makers without a public description of their protocol (HOCO and the like). Many have no way to switch noise control from a phone or computer at all.
 - Battery of Bluetooth Classic keyboards and mice that report it only in a HID report (generic battery strength usage).
 - Direct read of the GATT Battery Service for Bluetooth LE devices Windows does not keep a level for.
 - Phones: the level a phone reports to a hands-free unit.

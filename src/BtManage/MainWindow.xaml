@@ -125,6 +125,17 @@
                                 </StackPanel>
                             </Border>
 
+                            <Border x:Name="MakerPanel" Style="{StaticResource Card}" Visibility="Collapsed">
+                                <StackPanel Spacing="12">
+                                    <TextBlock x:Name="MakerTitle" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                    <StackPanel x:Name="MakerRows" Spacing="8" />
+                                    <TextBlock x:Name="MakerNote"
+                                               Style="{StaticResource CaptionTextBlockStyle}"
+                                               TextWrapping="Wrap"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                            </Border>
+
                             <Border Style="{StaticResource Card}" Padding="16,8">
                                 <Grid>
                                     <TextBlock x:Name="NotifyLabel" VerticalAlignment="Center" TextWrapping="Wrap" />

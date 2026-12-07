@@ -78,6 +78,8 @@ ChartNow | now | сейчас
 SectionInfo | Details | Сведения
 InfoType | Type | Тип
 InfoModel | Model | Модель
+InfoModelNumber | Model number | Номер модели
+InfoFirmware | Firmware | Прошивка
 InfoAddress | Address | Адрес
 InfoTransport | Link | Соединение
 TransportClassic | Bluetooth Classic | Bluetooth Classic
@@ -252,6 +254,287 @@ ConsoleTplAtVersion | AT+VERSION? | AT+VERSION?
 ConsoleTplAtName | AT+NAME? | AT+NAME?
 ConsoleTplAtBattery | AT+CBC, battery | AT+CBC, заряд
 ConsoleTplFastPairRing | Fast Pair: ring the earbuds | Fast Pair: звук наушников
+
+MakerSection | Headphone settings | Настройки наушников
+MakerUntested | Not tried on these headphones yet: a setting may not take. | Ещё не проверено на этих наушниках: настройка может не примениться.
+MakerNoLink | Windows cannot open this maker's channel (L2CAP). | Windows не умеет открывать канал этого производителя (L2CAP).
+MakerBand_hz | {0} Hz | {0} Гц
+MakerBand_khz | {0} kHz | {0} кГц
+MakerBand_place | Band {0} | Полоса {0}
+MakerKey_adaptive_level | Adaptive audio level | Уровень адаптивного звука
+MakerKey_adaptive_noise_cancellation | Adaptive noise cancellation | Адаптивное шумоподавление
+MakerKey_adaptive_sound | Adaptive sound | Адаптивный звук
+MakerKey_adaptive_volume | Adaptive volume | Адаптивная громкость
+MakerKey_allow_off | Allow noise control off | Разрешить выключение управления шумом
+MakerKey_ambient_level | Ambient sound level | Уровень окружающего звука
+MakerKey_ambient_sound | Ambient sound | Окружающий звук
+MakerKey_aptx_lossless | aptX Lossless | aptX Lossless
+MakerKey_audio_limiter | Audio limiter | Ограничитель звука
+MakerKey_auto_answer | Answer calls automatically | Автоответ на звонки
+MakerKey_auto_compensation | Noise cancellation fitted to the ears | Шумоподавление по форме ушей
+MakerKey_auto_mute | Mute the microphone when taken off | Выключать микрофон, когда наушники сняты
+MakerKey_auto_off | Turn off by itself | Выключение без использования
+MakerKey_auto_pause | Pause when taken off | Пауза, когда наушники сняты
+MakerKey_auto_sides | Find left and right by themselves | Сами определяют левый и правый
+MakerKey_auto_sleep | Sleep when idle | Сон без использования
+MakerKey_awareness_mode | Awareness | Режим прозрачности
+MakerKey_balance | Balance | Баланс
+MakerKey_bass_boost | Bass boost | Усиление басов
+MakerKey_bass_level | Bass | Басы
+MakerKey_battery_protection | Battery protection | Защита аккумулятора
+MakerKey_boom_answer | Answer by lowering the microphone | Ответ опусканием микрофона
+MakerKey_busy_light | Busy light | Индикатор занятости
+MakerKey_button_action | Button | Кнопка
+MakerKey_call_controls | Press in a call | Нажатие во время звонка
+MakerKey_call_noise_reduction | Noise reduction in calls | Шумоподавление в разговоре
+MakerKey_call_pickup | Call microphone | Микрофон в разговоре
+MakerKey_case_tones | Case sounds | Звуки футляра
+MakerKey_clear_bass | Clear Bass | Clear Bass
+MakerKey_comfort_call | Comfort call | Комфортный разговор
+MakerKey_comfort_mode | Comfort mode | Комфортный режим
+MakerKey_connection_mode | Connection | Соединение
+MakerKey_conversation_awareness | Conversation awareness | Распознавание разговора
+MakerKey_conversation_detection | Conversation detection | Распознавание разговора
+MakerKey_crown_reversed | Digital crown reversed | Обратное направление колёсика
+MakerKey_cycle_adaptive | Press and hold: adaptive | Долгое нажатие: адаптивный
+MakerKey_cycle_noise_cancellation | Press and hold: noise cancellation | Долгое нажатие: шумоподавление
+MakerKey_cycle_off | Press and hold: off | Долгое нажатие: выключено
+MakerKey_cycle_transparency | Press and hold: transparency | Долгое нажатие: прозрачность
+MakerKey_dac_gain | Output gain | Усиление выхода
+MakerKey_desktop_mode | Desktop mode | Настольный режим
+MakerKey_dolby_atmos | Dolby Atmos | Dolby Atmos
+MakerKey_double_tap | Double tap | Двойное касание
+MakerKey_double_tap_left | Double tap, left | Двойное касание, левый
+MakerKey_double_tap_right | Double tap, right | Двойное касание, правый
+MakerKey_double_tap_volume | Double tap for volume | Громкость двойным касанием
+MakerKey_drop_detection | Drop detection | Обнаружение выпадения
+MakerKey_dynamic_eq | Dynamic equalizer | Динамический эквалайзер
+MakerKey_ear_detection | Ear detection | Определение ношения
+MakerKey_ear_tips | Ear tips | Амбушюры
+MakerKey_eco_mode | Eco mode | Экономный режим
+MakerKey_environment_detection | Environment detection | Распознавание обстановки
+MakerKey_eq_custom | Custom equalizer | Свой эквалайзер
+MakerKey_eq_high | Equalizer: high | Эквалайзер: высокие
+MakerKey_eq_high_middle | Equalizer: high middle | Эквалайзер: верхние средние
+MakerKey_eq_low | Equalizer: low | Эквалайзер: низкие
+MakerKey_eq_low_middle | Equalizer: low middle | Эквалайзер: нижние средние
+MakerKey_eq_middle | Equalizer: middle | Эквалайзер: средние
+MakerKey_eq_preset | Equalizer | Эквалайзер
+MakerKey_focus_on_voice | Focus on voice | Фокус на голосе
+MakerKey_game_mode | Game mode | Игровой режим
+MakerKey_hd_calls | HD calls | HD-звонки
+MakerKey_head_gestures | Head gestures | Жесты головой
+MakerKey_head_tracking | Head tracking | Отслеживание головы
+MakerKey_hearing_enhancement | Hearing enhancement | Улучшение слуха
+MakerKey_high_quality_audio | High-quality audio | Звук высокого качества
+MakerKey_hold | Touch and hold | Удержание
+MakerKey_hold_duration | Press and hold duration | Длительность удержания
+MakerKey_hold_left | Touch and hold, left | Удержание, левый
+MakerKey_hold_right | Touch and hold, right | Удержание, правый
+MakerKey_in_ear_tone | Sound when put in | Звук при надевании
+MakerKey_knock_detection | Knock detection | Распознавание постукивания
+MakerKey_ldac | LDAC | LDAC
+MakerKey_le_audio | LE Audio (the headphones restart) | LE Audio (наушники перезапустятся)
+MakerKey_lights | Lights | Подсветка
+MakerKey_long_hold_left | Long hold, left | Долгое удержание, левый
+MakerKey_long_hold_right | Long hold, right | Долгое удержание, правый
+MakerKey_long_press_volume | Volume by long press | Громкость долгим нажатием
+MakerKey_loudness | Loudness | Тонкомпенсация
+MakerKey_low_battery_prompt | Low battery prompt | Предупреждение о низком заряде
+MakerKey_low_latency | Low latency | Низкая задержка
+MakerKey_mic_noise_reduction | Microphone noise reduction | Шумоподавление микрофона
+MakerKey_microphone | Microphone | Микрофон
+MakerKey_mono_audio | Mono audio | Моно
+MakerKey_movie_mode | Movie mode | Режим кино
+MakerKey_multipoint | Two devices at once | Два устройства одновременно
+MakerKey_music_mode | Sound mode | Режим звука
+MakerKey_noise_cancellation | Noise cancellation | Шумоподавление
+MakerKey_noise_cancellation_level | Noise cancelling strength | Сила шумоподавления
+MakerKey_noise_mode | Noise control | Управление шумом
+MakerKey_noise_scene | Noise cancelling scene | Сценарий шумоподавления
+MakerKey_one_bud_anc | Noise control with one earbud | Управление шумом с одним наушником
+MakerKey_open_ear_tips | Open ear tips | Открытые амбушюры
+MakerKey_personalized_volume | Personalized volume | Персонализированная громкость
+MakerKey_podcast_mode | Podcast mode | Режим подкастов
+MakerKey_power_saving | Power saving | Экономия энергии
+MakerKey_press_speed | Press speed | Скорость нажатия
+MakerKey_privacy_mode | Privacy mode | Режим приватности
+MakerKey_rapid_mode | Rapid mode (with the adapter) | Быстрый режим (с адаптером)
+MakerKey_rest_reminder | Rest reminders | Напоминания об отдыхе
+MakerKey_sharing_detection | Sharing detection | Распознавание общего прослушивания
+MakerKey_sidetone | Own voice in calls | Свой голос в разговоре
+MakerKey_sidetone_level | Own voice level | Громкость своего голоса
+MakerKey_single_tap_left | Single tap, left | Одно касание, левый
+MakerKey_single_tap_right | Single tap, right | Одно касание, правый
+MakerKey_sleep_detection | Pause when falling asleep | Пауза при засыпании
+MakerKey_sleep_mode | Sleep mode | Режим сна
+MakerKey_smart_charging | Smart charging | Умная зарядка
+MakerKey_sound_effect | Sound effect | Звуковой эффект
+MakerKey_sound_leak_compensation | Sound leak compensation | Компенсация утечки звука
+MakerKey_sound_leakage_reduction | Sound leakage reduction | Снижение утечки звука
+MakerKey_spatial_audio | Spatial audio | Пространственный звук
+MakerKey_speak_to_chat | Speak to chat | Разговор без снятия наушников
+MakerKey_speech_perception | Speech perception | Разборчивость речи
+MakerKey_surround_sound | 3D sound | Объёмный звук
+MakerKey_swap_channels | Swap left and right | Поменять левый и правый
+MakerKey_tap_sensitivity | Tap sensitivity | Чувствительность касаний
+MakerKey_tap_to_mute | Tap to mute calls | Касание выключает микрофон
+MakerKey_tone_volume | Tone volume | Громкость сигналов
+MakerKey_touch_controls | Touch controls | Сенсорное управление
+MakerKey_touch_lock | Touch lock | Блокировка касаний
+MakerKey_touch_tone | Touch tone | Звук касания
+MakerKey_transparency_level | Transparency level | Уровень прозрачности
+MakerKey_transparency_pause | Pause music in transparency | Пауза музыки в режиме прозрачности
+MakerKey_triple_tap | Triple tap | Тройное касание
+MakerKey_triple_tap_left | Triple tap, left | Тройное касание, левый
+MakerKey_triple_tap_right | Triple tap, right | Тройное касание, правый
+MakerKey_upscaling | Upscaling (DSEE) | Улучшение звука (DSEE)
+MakerKey_vibration | Vibration | Вибрация
+MakerKey_vocal_enhancement | Vocal enhancement | Усиление голоса
+MakerKey_voice_content | Voice content mode | Режим речи
+MakerKey_voice_control | Voice control | Голосовое управление
+MakerKey_voice_guidance | Voice guidance | Голосовые подсказки
+MakerKey_volume_boost_in_noise | Louder in noise | Громче в шуме
+MakerKey_volume_eq | Volume EQ | Эквалайзер по громкости
+MakerKey_volume_limit | Volume limit | Ограничение громкости
+MakerKey_volume_notifications | Low volume notices | Уведомления о тихой громкости
+MakerKey_volume_swipe | Swipe for volume | Громкость смахиванием
+MakerKey_volume_swipe_length | Volume swipe interval | Интервал смахивания громкости
+MakerKey_wind_noise_reduction | Wind noise reduction | Подавление шума ветра
+MakerOption_acoustic | Acoustic | Акустика
+MakerOption_airplane | Airplane | Самолёт
+MakerOption_ambient | Ambient sound | Окружающий звук
+MakerOption_automatic | Automatic | Автоматически
+MakerOption_balanced | Balanced | Сбалансированный
+MakerOption_bass_boost | Bass boost | Усиление басов
+MakerOption_bass_booster | Bass boost | Усиление басов
+MakerOption_bass_reducer | Less bass | Меньше басов
+MakerOption_bold | Bold | Насыщенный
+MakerOption_bright | Bright | Яркий
+MakerOption_clarity | Clarity | Чёткость
+MakerOption_classical | Classical | Классика
+MakerOption_clear | Clear | Чистый
+MakerOption_club | Club | Клуб
+MakerOption_comfort | Comfort | Мягкое
+MakerOption_commuting | Commuting | Поездки
+MakerOption_concert_hall | Concert hall | Концертный зал
+MakerOption_custom | Custom | Свой
+MakerOption_dance | Dance | Танцевальная
+MakerOption_db | {0} dB | {0} дБ
+MakerOption_deep | Deep | Глубокий
+MakerOption_default | Default | По умолчанию
+MakerOption_detail_clarity | Detail and clarity | Детальность и чистота
+MakerOption_director | Director | Режиссёрский
+MakerOption_dynamic | Dynamic | Динамичный
+MakerOption_ear_adaptive | Fitted to your ears | Под ваши уши
+MakerOption_edm | EDM | EDM
+MakerOption_electronic | Electronic | Электроника
+MakerOption_excited | Excited | Энергичный
+MakerOption_fixed | Fixed | Неподвижный
+MakerOption_flat | Flat | Ровный
+MakerOption_full | Full | Полная
+MakerOption_gaming | Gaming | Игры
+MakerOption_hard | Hard | Жёсткий
+MakerOption_head_tracking | Head tracking | За головой
+MakerOption_heavy | Heavy | Тяжёлый
+MakerOption_heavy_bass | Heavy bass | Много басов
+MakerOption_high | High | Высокий
+MakerOption_hip_hop | Hip-hop | Хип-хоп
+MakerOption_hiphop | Hip-hop | Хип-хоп
+MakerOption_home | Home | Дом
+MakerOption_immersive | Immersive | Объёмный
+MakerOption_indoor | Indoors | В помещении
+MakerOption_jazz | Jazz | Джаз
+MakerOption_left | Left | Левый
+MakerOption_less_noise | Less noise | Меньше шума
+MakerOption_light | Light | Лёгкий
+MakerOption_light_bass | Light bass | Мало басов
+MakerOption_lively | Lively | Живой
+MakerOption_longer | Longer | Длиннее
+MakerOption_longest | Longest | Длиннее всего
+MakerOption_lounge | Lounge | Лаунж
+MakerOption_low | Low | Низкий
+MakerOption_low_latency | Low latency | Низкая задержка
+MakerOption_main | Main | Основной
+MakerOption_medium | Medium | Средний
+MakerOption_mellow | Mellow | Мягкий тёплый
+MakerOption_memory_foam | Memory foam | Пена с памятью
+MakerOption_minutes | {0} min | {0} мин
+MakerOption_moderate | Moderate | Умеренный
+MakerOption_more_bass | More bass | Больше басов
+MakerOption_more_noise | More noise | Больше шума
+MakerOption_more_treble | More treble | Больше высоких
+MakerOption_movie | Movie | Кино
+MakerOption_music | Music | Музыка
+MakerOption_natural | Natural | Естественный
+MakerOption_nc_high | Noise cancellation, high | Шумоподавление, сильное
+MakerOption_noise_cancellation_high | Noise cancellation, high | Шумоподавление, сильное
+MakerOption_nc_low | Noise cancellation, low | Шумоподавление, слабое
+MakerOption_noise_cancellation_low | Noise cancellation, low | Шумоподавление, слабое
+MakerOption_nc_mid | Noise cancellation, medium | Шумоподавление, среднее
+MakerOption_noise_cancellation_mid | Noise cancellation, medium | Шумоподавление, среднее
+MakerOption_neutral | Neutral | Нейтральный
+MakerOption_never | Never | Никогда
+MakerOption_next_track | Next track | Следующий трек
+MakerOption_noise_cancellation_off | Noise cancellation off | Шумоподавление выключено
+MakerOption_noise_control | Noise control | Управление шумом
+MakerOption_noisy | Noisy place | Шумное место
+MakerOption_none | Nothing | Ничего
+MakerOption_normal | Normal | Обычный
+MakerOption_outdoor | Outdoors | На улице
+MakerOption_pass_through | Pass-through | Сквозной звук
+MakerOption_pause | Pause | Пауза
+MakerOption_pause_and_resume | Pause and resume | Пауза и продолжение
+MakerOption_play_pause | Play and pause | Пуск и пауза
+MakerOption_podcast | Podcast | Подкасты
+MakerOption_pop | Pop | Поп
+MakerOption_preset | Preset {0} | Пресет {0}
+MakerOption_press_once_to_mute | Once to mute, twice to hang up | Одно — выключить микрофон, два — завершить
+MakerOption_press_twice_to_mute | Once to hang up, twice to mute | Одно — завершить, два — выключить микрофон
+MakerOption_previous_track | Previous track | Предыдущий трек
+MakerOption_punchy | Punchy | Напористый
+MakerOption_r_and_b | R&B | R&B
+MakerOption_relaxed | Relaxed | Расслабленный
+MakerOption_right | Right | Правый
+MakerOption_rock | Rock | Рок
+MakerOption_shooter_games | Shooter games | Шутеры
+MakerOption_shorter | Shorter | Короче
+MakerOption_shortest | Shortest | Короче всего
+MakerOption_silicone | Silicone | Силикон
+MakerOption_slower | Slower | Медленнее
+MakerOption_slowest | Slowest | Медленнее всего
+MakerOption_smart | Smart | Умный
+MakerOption_soft | Soft | Мягкий
+MakerOption_sound_by_luca | Sound by Luca | Sound by Luca
+MakerOption_sound_quality | Sound quality | Качество звука
+MakerOption_speech | Speech | Речь
+MakerOption_spotify | Spotify | Spotify
+MakerOption_stable_connection | Stable connection | Стабильность связи
+MakerOption_strong | Strong | Сильный
+MakerOption_studio | Studio | Студия
+MakerOption_surroundings | Surroundings | Окружение
+MakerOption_talk_thru | TalkThru | TalkThru
+MakerOption_tones | Tones | Сигналы
+MakerOption_tones_and_voice | Tones and voice | Сигналы и голос
+MakerOption_track_control | Tracks | Треки
+MakerOption_traffic | Traffic | Транспорт
+MakerOption_transparency_high | Transparency, high | Прозрачность, сильная
+MakerOption_transparency_low | Transparency, low | Прозрачность, слабая
+MakerOption_traveling | Travelling | Путешествия
+MakerOption_treble_boost | Treble boost | Усиление высоких
+MakerOption_ultra | Ultra | Максимальное
+MakerOption_user | User {0} | Пользовательский {0}
+MakerOption_vocal | Vocal | Вокал
+MakerOption_vocal_boost | Vocal boost | Усиление голоса
+MakerOption_vocal_booster | Vocal boost | Усиление голоса
+MakerOption_voice | Voice | Голос
+MakerOption_voice_assistant | Voice assistant | Голосовой помощник
+MakerOption_voice_boost | Voice boost | Усиление голоса
+MakerOption_voice_focus | Voice focus | Фокус на голосе
+MakerOption_volume_control | Volume | Громкость
+MakerOption_volume_down | Volume down | Тише
+MakerOption_volume_up | Volume up | Громче
+MakerOption_wind | Wind | Ветер
 '@
 
 function Write-Resw([string]$language, [int]$column) {

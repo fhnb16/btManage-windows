@@ -37,6 +37,7 @@ public sealed partial class MainWindow : Window
     private readonly RadioControl _radio;
     private readonly Updater _updater;
     private readonly Sharing _sharing;
+    private readonly VendorLinks? _links;
     private readonly nint _handle;
     private TextBlock? _updateStatus;
     private Button? _updateButton;
@@ -52,9 +53,10 @@ public sealed partial class MainWindow : Window
     private ToggleSwitch? _bluetoothSwitch;
     private ConsoleWindow? _console;
 
-    internal MainWindow(DeviceMonitor monitor, AppSettings settings, RadioControl radio, Updater updater, Sharing sharing)
+    internal MainWindow(DeviceMonitor monitor, AppSettings settings, RadioControl radio, Updater updater, Sharing sharing, VendorLinks? links)
     {
         _monitor = monitor;
+        _links = links;
         _settings = settings;
         _radio = radio;
         _updater = updater;
@@ -100,6 +102,11 @@ public sealed partial class MainWindow : Window
         BuildSharePage();
 
         _monitor.Changed += Refresh;
+        if (_links is not null)
+        {
+            // Raised on the thread that opened or lost the link.
+            _links.LinksChanged += () => DispatcherQueue.TryEnqueue(ShowSelection);
+        }
         _radio.Changed += UpdateBluetoothSwitch;
         _updater.Changed += ShowUpdateState;
         ShowUpdateState();
@@ -323,6 +330,8 @@ public sealed partial class MainWindow : Window
             InfoRows.Children.Add(InfoRow(Strings.Get(label), value));
         }
 
+        ShowMaker(device);
+
         _updating = true;
         NotifySwitch.IsOn = !_settings.MutedDevices.Contains(device.Id);
         _updating = false;
@@ -345,6 +354,16 @@ public sealed partial class MainWindow : Window
         if (device.Model is { } model)
         {
             yield return ("InfoModel", model);
+        }
+
+        if (device.ModelNumber is { } number)
+        {
+            yield return ("InfoModelNumber", number);
+        }
+
+        if (device.Firmware is { } firmware)
+        {
+            yield return ("InfoFirmware", firmware);
         }
 
         if (device.Address is { } address)

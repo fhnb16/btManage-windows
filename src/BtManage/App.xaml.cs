@@ -20,6 +20,7 @@ public partial class App : Application
     private TrayIcon? _tray;
     private Notifier? _notifier;
     private Sharing? _sharing;
+    private VendorLinks? _links;
     private readonly Updater _updater = new();
     private long _updateCheckedAt = Environment.TickCount64 - UpdateInterval + FirstUpdateCheckDelay;
 
@@ -94,6 +95,9 @@ public partial class App : Application
             _sources.Add(new BleSource(_monitor));
             _sources.Add(new SystemDeviceSource(_monitor));
             _sources.Add(new GamepadSource(_monitor, _settings));
+            // The makers' own channels to connected headphones: settings and exact levels.
+            _links = new VendorLinks(_monitor);
+            _sources.Add(_links);
         }
 
         if (_options.Flyout)
@@ -111,7 +115,7 @@ public partial class App : Application
     {
         if (_main is null)
         {
-            _main = new MainWindow(_monitor!, _settings, _radio!, _updater, _sharing!);
+            _main = new MainWindow(_monitor!, _settings, _radio!, _updater, _sharing!, _links);
             _main.RestartRequested += Restart;
             _main.QuitRequested += Quit;
         }

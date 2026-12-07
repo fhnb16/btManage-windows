@@ -156,6 +156,7 @@ internal sealed partial class SystemDeviceSource : IDisposable
         ushort? vendorId = null;
         ushort? productId = null;
         var services = new SortedSet<ushort>();
+        var uuids = new SortedSet<string>(StringComparer.Ordinal);
         foreach (var node in container)
         {
             if (vendorId is null && VendorPattern().Match(node.Id) is { Success: true } vendor)
@@ -168,6 +169,11 @@ internal sealed partial class SystemDeviceSource : IDisposable
             if (ServicePattern().Match(node.Id) is { Success: true } service)
             {
                 services.Add(ushort.Parse(service.Groups["uuid"].ValueSpan, NumberStyles.HexNumber));
+            }
+
+            foreach (Match uuid in UuidPattern().Matches(node.Id))
+            {
+                uuids.Add(uuid.Groups["uuid"].Value.ToLowerInvariant());
             }
         }
 
@@ -191,6 +197,7 @@ internal sealed partial class SystemDeviceSource : IDisposable
             VendorId = vendorId,
             ProductId = productId,
             Services = services.ToArray(),
+            Uuids = uuids.ToArray(),
             Battery = container.Select(node => node.Battery).FirstOrDefault(level => level is not null),
             LastConnectedMs = connected ? null : container.Max(node => node.LastConnected)?.ToUnixTimeMilliseconds(),
         };
@@ -207,6 +214,10 @@ internal sealed partial class SystemDeviceSource : IDisposable
     // "{0000110B-0000-1000-8000-00805F9B34FB}": a 16-bit UUID on the Bluetooth base.
     [GeneratedRegex(@"\{0000(?<uuid>[0-9A-F]{4})-0000-1000-8000-00805F9B34FB\}", RegexOptions.IgnoreCase)]
     private static partial Regex ServicePattern();
+
+    // Any service in a node's identifier: "BTHENUM\{0000110B-…}_…", "BTHLEDevice\{…}_Dev_…".
+    [GeneratedRegex(@"\{(?<uuid>[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12})\}", RegexOptions.IgnoreCase)]
+    private static partial Regex UuidPattern();
 
     private sealed record Node(
         string Id,

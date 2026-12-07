@@ -54,6 +54,45 @@ internal sealed class DeviceMonitor : IDisposable
 
     public IReadOnlyList<RoleHistory> History(string deviceId, TimeSpan window) => _hub.History(deviceId, window);
 
+    /// <summary>Starts a session with the maker's protocol of a paired device; null when none fits.</summary>
+    public VendorOpen? VendorOpen(string deviceId) => _hub.IsClosed ? null : _hub.VendorOpen(deviceId);
+
+    /// <summary>Bytes from the maker's link of a device. Returns what to send back.</summary>
+    public IReadOnlyList<string> VendorReceive(string deviceId, ReadOnlySpan<byte> data)
+    {
+        if (_hub.IsClosed)
+        {
+            return [];
+        }
+
+        var update = _hub.VendorReceive(deviceId, data);
+        Feed(update.Snapshot);
+        return update.Send;
+    }
+
+    public IReadOnlyList<string> VendorTick(string deviceId) => _hub.IsClosed ? [] : _hub.VendorTick(deviceId);
+
+    /// <summary>Changes a setting of a device over its maker's protocol. Returns what to send.</summary>
+    public IReadOnlyList<string> VendorSet(string deviceId, string key, int value)
+    {
+        if (_hub.IsClosed)
+        {
+            return [];
+        }
+
+        var update = _hub.VendorSet(deviceId, key, value);
+        Feed(update.Snapshot);
+        return update.Send;
+    }
+
+    public void VendorClose(string deviceId)
+    {
+        if (!_hub.IsClosed)
+        {
+            Feed(_hub.VendorClose(deviceId));
+        }
+    }
+
     /// <summary>Feeds a previously exported state, for demo mode.</summary>
     public void Import(string state) => _hub.Import(state);
 

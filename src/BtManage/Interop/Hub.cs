@@ -124,6 +124,54 @@ internal sealed partial class Hub : SafeHandle
     public static string? UpdateCheck(string current, string releaseJson, string assetHint) =>
         Take(btm_update_check(current, releaseJson, assetHint));
 
+    /// <summary>
+    /// Starts a session with the maker's protocol of a paired device: what link to open and what
+    /// to send once it is open. Null when no maker's protocol fits the device.
+    /// </summary>
+    public VendorOpen? VendorOpen(string deviceId)
+    {
+        var json = Text(hub => btm_hub_vendor_open(hub, deviceId, Now));
+        return json is null ? null : JsonSerializer.Deserialize(json, CoreJson.Default.VendorOpen);
+    }
+
+    /// <summary>Bytes that came over the link of a device: what to send back, and the list when it changed.</summary>
+    public unsafe VendorUpdate VendorReceive(string deviceId, ReadOnlySpan<byte> data)
+    {
+        var added = false;
+        try
+        {
+            DangerousAddRef(ref added);
+            fixed (byte* bytes = data)
+            {
+                return ParseUpdate(Take(btm_hub_vendor_receive(handle, deviceId, bytes, (nuint)data.Length, Now)));
+            }
+        }
+        finally
+        {
+            if (added)
+            {
+                DangerousRelease();
+            }
+        }
+    }
+
+    /// <summary>What to send now that time has passed. Call it every few seconds while the link is open.</summary>
+    public IReadOnlyList<string> VendorTick(string deviceId)
+    {
+        var json = Text(hub => btm_hub_vendor_tick(hub, deviceId, Now));
+        return json is null ? [] : JsonSerializer.Deserialize(json, CoreJson.Default.IReadOnlyListString) ?? [];
+    }
+
+    /// <summary>Changes a setting of a device: what to send, and the list with the new value.</summary>
+    public VendorUpdate VendorSet(string deviceId, string key, int value) =>
+        ParseUpdate(Text(hub => btm_hub_vendor_set(hub, deviceId, key, value, Now)));
+
+    /// <summary>The link of a device closed. Returns the list when it changed.</summary>
+    public Snapshot? VendorClose(string deviceId) => Call(hub => btm_hub_vendor_close(hub, deviceId, Now));
+
+    private static VendorUpdate ParseUpdate(string? json) =>
+        (json is null ? null : JsonSerializer.Deserialize(json, CoreJson.Default.VendorUpdate)) ?? new VendorUpdate([], null);
+
     protected override bool ReleaseHandle()
     {
         btm_hub_free(handle);
@@ -226,4 +274,19 @@ internal sealed partial class Hub : SafeHandle
     [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
     [return: MarshalAs(UnmanagedType.U1)]
     private static partial bool btm_hub_import(nint hub, string state);
+
+    [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
+    private static partial nint btm_hub_vendor_open(nint hub, string deviceId, ulong nowMs);
+
+    [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
+    private static unsafe partial nint btm_hub_vendor_receive(nint hub, string deviceId, byte* data, nuint length, ulong nowMs);
+
+    [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
+    private static partial nint btm_hub_vendor_tick(nint hub, string deviceId, ulong nowMs);
+
+    [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
+    private static partial nint btm_hub_vendor_set(nint hub, string deviceId, string key, int value, ulong nowMs);
+
+    [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
+    private static partial nint btm_hub_vendor_close(nint hub, string deviceId, ulong nowMs);
 }

@@ -70,6 +70,8 @@
   <data name="SectionInfo" xml:space="preserve"><value>Сведения</value></data>
   <data name="InfoType" xml:space="preserve"><value>Тип</value></data>
   <data name="InfoModel" xml:space="preserve"><value>Модель</value></data>
+  <data name="InfoModelNumber" xml:space="preserve"><value>Номер модели</value></data>
+  <data name="InfoFirmware" xml:space="preserve"><value>Прошивка</value></data>
   <data name="InfoAddress" xml:space="preserve"><value>Адрес</value></data>
   <data name="InfoTransport" xml:space="preserve"><value>Соединение</value></data>
   <data name="TransportClassic" xml:space="preserve"><value>Bluetooth Classic</value></data>
@@ -240,4 +242,284 @@
   <data name="ConsoleTplAtName" xml:space="preserve"><value>AT+NAME?</value></data>
   <data name="ConsoleTplAtBattery" xml:space="preserve"><value>AT+CBC, заряд</value></data>
   <data name="ConsoleTplFastPairRing" xml:space="preserve"><value>Fast Pair: звук наушников</value></data>
+  <data name="MakerSection" xml:space="preserve"><value>Настройки наушников</value></data>
+  <data name="MakerUntested" xml:space="preserve"><value>Ещё не проверено на этих наушниках: настройка может не примениться.</value></data>
+  <data name="MakerNoLink" xml:space="preserve"><value>Windows не умеет открывать канал этого производителя (L2CAP).</value></data>
+  <data name="MakerBand_hz" xml:space="preserve"><value>{0} Гц</value></data>
+  <data name="MakerBand_khz" xml:space="preserve"><value>{0} кГц</value></data>
+  <data name="MakerBand_place" xml:space="preserve"><value>Полоса {0}</value></data>
+  <data name="MakerKey_adaptive_level" xml:space="preserve"><value>Уровень адаптивного звука</value></data>
+  <data name="MakerKey_adaptive_noise_cancellation" xml:space="preserve"><value>Адаптивное шумоподавление</value></data>
+  <data name="MakerKey_adaptive_sound" xml:space="preserve"><value>Адаптивный звук</value></data>
+  <data name="MakerKey_adaptive_volume" xml:space="preserve"><value>Адаптивная громкость</value></data>
+  <data name="MakerKey_allow_off" xml:space="preserve"><value>Разрешить выключение управления шумом</value></data>
+  <data name="MakerKey_ambient_level" xml:space="preserve"><value>Уровень окружающего звука</value></data>
+  <data name="MakerKey_ambient_sound" xml:space="preserve"><value>Окружающий звук</value></data>
+  <data name="MakerKey_aptx_lossless" xml:space="preserve"><value>aptX Lossless</value></data>
+  <data name="MakerKey_audio_limiter" xml:space="preserve"><value>Ограничитель звука</value></data>
+  <data name="MakerKey_auto_answer" xml:space="preserve"><value>Автоответ на звонки</value></data>
+  <data name="MakerKey_auto_compensation" xml:space="preserve"><value>Шумоподавление по форме ушей</value></data>
+  <data name="MakerKey_auto_mute" xml:space="preserve"><value>Выключать микрофон, когда наушники сняты</value></data>
+  <data name="MakerKey_auto_off" xml:space="preserve"><value>Выключение без использования</value></data>
+  <data name="MakerKey_auto_pause" xml:space="preserve"><value>Пауза, когда наушники сняты</value></data>
+  <data name="MakerKey_auto_sides" xml:space="preserve"><value>Сами определяют левый и правый</value></data>
+  <data name="MakerKey_auto_sleep" xml:space="preserve"><value>Сон без использования</value></data>
+  <data name="MakerKey_awareness_mode" xml:space="preserve"><value>Режим прозрачности</value></data>
+  <data name="MakerKey_balance" xml:space="preserve"><value>Баланс</value></data>
+  <data name="MakerKey_bass_boost" xml:space="preserve"><value>Усиление басов</value></data>
+  <data name="MakerKey_bass_level" xml:space="preserve"><value>Басы</value></data>
+  <data name="MakerKey_battery_protection" xml:space="preserve"><value>Защита аккумулятора</value></data>
+  <data name="MakerKey_boom_answer" xml:space="preserve"><value>Ответ опусканием микрофона</value></data>
+  <data name="MakerKey_busy_light" xml:space="preserve"><value>Индикатор занятости</value></data>
+  <data name="MakerKey_button_action" xml:space="preserve"><value>Кнопка</value></data>
+  <data name="MakerKey_call_controls" xml:space="preserve"><value>Нажатие во время звонка</value></data>
+  <data name="MakerKey_call_noise_reduction" xml:space="preserve"><value>Шумоподавление в разговоре</value></data>
+  <data name="MakerKey_call_pickup" xml:space="preserve"><value>Микрофон в разговоре</value></data>
+  <data name="MakerKey_case_tones" xml:space="preserve"><value>Звуки футляра</value></data>
+  <data name="MakerKey_clear_bass" xml:space="preserve"><value>Clear Bass</value></data>
+  <data name="MakerKey_comfort_call" xml:space="preserve"><value>Комфортный разговор</value></data>
+  <data name="MakerKey_comfort_mode" xml:space="preserve"><value>Комфортный режим</value></data>
+  <data name="MakerKey_connection_mode" xml:space="preserve"><value>Соединение</value></data>
+  <data name="MakerKey_conversation_awareness" xml:space="preserve"><value>Распознавание разговора</value></data>
+  <data name="MakerKey_conversation_detection" xml:space="preserve"><value>Распознавание разговора</value></data>
+  <data name="MakerKey_crown_reversed" xml:space="preserve"><value>Обратное направление колёсика</value></data>
+  <data name="MakerKey_cycle_adaptive" xml:space="preserve"><value>Долгое нажатие: адаптивный</value></data>
+  <data name="MakerKey_cycle_noise_cancellation" xml:space="preserve"><value>Долгое нажатие: шумоподавление</value></data>
+  <data name="MakerKey_cycle_off" xml:space="preserve"><value>Долгое нажатие: выключено</value></data>
+  <data name="MakerKey_cycle_transparency" xml:space="preserve"><value>Долгое нажатие: прозрачность</value></data>
+  <data name="MakerKey_dac_gain" xml:space="preserve"><value>Усиление выхода</value></data>
+  <data name="MakerKey_desktop_mode" xml:space="preserve"><value>Настольный режим</value></data>
+  <data name="MakerKey_dolby_atmos" xml:space="preserve"><value>Dolby Atmos</value></data>
+  <data name="MakerKey_double_tap" xml:space="preserve"><value>Двойное касание</value></data>
+  <data name="MakerKey_double_tap_left" xml:space="preserve"><value>Двойное касание, левый</value></data>
+  <data name="MakerKey_double_tap_right" xml:space="preserve"><value>Двойное касание, правый</value></data>
+  <data name="MakerKey_double_tap_volume" xml:space="preserve"><value>Громкость двойным касанием</value></data>
+  <data name="MakerKey_drop_detection" xml:space="preserve"><value>Обнаружение выпадения</value></data>
+  <data name="MakerKey_dynamic_eq" xml:space="preserve"><value>Динамический эквалайзер</value></data>
+  <data name="MakerKey_ear_detection" xml:space="preserve"><value>Определение ношения</value></data>
+  <data name="MakerKey_ear_tips" xml:space="preserve"><value>Амбушюры</value></data>
+  <data name="MakerKey_eco_mode" xml:space="preserve"><value>Экономный режим</value></data>
+  <data name="MakerKey_environment_detection" xml:space="preserve"><value>Распознавание обстановки</value></data>
+  <data name="MakerKey_eq_custom" xml:space="preserve"><value>Свой эквалайзер</value></data>
+  <data name="MakerKey_eq_high" xml:space="preserve"><value>Эквалайзер: высокие</value></data>
+  <data name="MakerKey_eq_high_middle" xml:space="preserve"><value>Эквалайзер: верхние средние</value></data>
+  <data name="MakerKey_eq_low" xml:space="preserve"><value>Эквалайзер: низкие</value></data>
+  <data name="MakerKey_eq_low_middle" xml:space="preserve"><value>Эквалайзер: нижние средние</value></data>
+  <data name="MakerKey_eq_middle" xml:space="preserve"><value>Эквалайзер: средние</value></data>
+  <data name="MakerKey_eq_preset" xml:space="preserve"><value>Эквалайзер</value></data>
+  <data name="MakerKey_focus_on_voice" xml:space="preserve"><value>Фокус на голосе</value></data>
+  <data name="MakerKey_game_mode" xml:space="preserve"><value>Игровой режим</value></data>
+  <data name="MakerKey_hd_calls" xml:space="preserve"><value>HD-звонки</value></data>
+  <data name="MakerKey_head_gestures" xml:space="preserve"><value>Жесты головой</value></data>
+  <data name="MakerKey_head_tracking" xml:space="preserve"><value>Отслеживание головы</value></data>
+  <data name="MakerKey_hearing_enhancement" xml:space="preserve"><value>Улучшение слуха</value></data>
+  <data name="MakerKey_high_quality_audio" xml:space="preserve"><value>Звук высокого качества</value></data>
+  <data name="MakerKey_hold" xml:space="preserve"><value>Удержание</value></data>
+  <data name="MakerKey_hold_duration" xml:space="preserve"><value>Длительность удержания</value></data>
+  <data name="MakerKey_hold_left" xml:space="preserve"><value>Удержание, левый</value></data>
+  <data name="MakerKey_hold_right" xml:space="preserve"><value>Удержание, правый</value></data>
+  <data name="MakerKey_in_ear_tone" xml:space="preserve"><value>Звук при надевании</value></data>
+  <data name="MakerKey_knock_detection" xml:space="preserve"><value>Распознавание постукивания</value></data>
+  <data name="MakerKey_ldac" xml:space="preserve"><value>LDAC</value></data>
+  <data name="MakerKey_le_audio" xml:space="preserve"><value>LE Audio (наушники перезапустятся)</value></data>
+  <data name="MakerKey_lights" xml:space="preserve"><value>Подсветка</value></data>
+  <data name="MakerKey_long_hold_left" xml:space="preserve"><value>Долгое удержание, левый</value></data>
+  <data name="MakerKey_long_hold_right" xml:space="preserve"><value>Долгое удержание, правый</value></data>
+  <data name="MakerKey_long_press_volume" xml:space="preserve"><value>Громкость долгим нажатием</value></data>
+  <data name="MakerKey_loudness" xml:space="preserve"><value>Тонкомпенсация</value></data>
+  <data name="MakerKey_low_battery_prompt" xml:space="preserve"><value>Предупреждение о низком заряде</value></data>
+  <data name="MakerKey_low_latency" xml:space="preserve"><value>Низкая задержка</value></data>
+  <data name="MakerKey_mic_noise_reduction" xml:space="preserve"><value>Шумоподавление микрофона</value></data>
+  <data name="MakerKey_microphone" xml:space="preserve"><value>Микрофон</value></data>
+  <data name="MakerKey_mono_audio" xml:space="preserve"><value>Моно</value></data>
+  <data name="MakerKey_movie_mode" xml:space="preserve"><value>Режим кино</value></data>
+  <data name="MakerKey_multipoint" xml:space="preserve"><value>Два устройства одновременно</value></data>
+  <data name="MakerKey_music_mode" xml:space="preserve"><value>Режим звука</value></data>
+  <data name="MakerKey_noise_cancellation" xml:space="preserve"><value>Шумоподавление</value></data>
+  <data name="MakerKey_noise_cancellation_level" xml:space="preserve"><value>Сила шумоподавления</value></data>
+  <data name="MakerKey_noise_mode" xml:space="preserve"><value>Управление шумом</value></data>
+  <data name="MakerKey_noise_scene" xml:space="preserve"><value>Сценарий шумоподавления</value></data>
+  <data name="MakerKey_one_bud_anc" xml:space="preserve"><value>Управление шумом с одним наушником</value></data>
+  <data name="MakerKey_open_ear_tips" xml:space="preserve"><value>Открытые амбушюры</value></data>
+  <data name="MakerKey_personalized_volume" xml:space="preserve"><value>Персонализированная громкость</value></data>
+  <data name="MakerKey_podcast_mode" xml:space="preserve"><value>Режим подкастов</value></data>
+  <data name="MakerKey_power_saving" xml:space="preserve"><value>Экономия энергии</value></data>
+  <data name="MakerKey_press_speed" xml:space="preserve"><value>Скорость нажатия</value></data>
+  <data name="MakerKey_privacy_mode" xml:space="preserve"><value>Режим приватности</value></data>
+  <data name="MakerKey_rapid_mode" xml:space="preserve"><value>Быстрый режим (с адаптером)</value></data>
+  <data name="MakerKey_rest_reminder" xml:space="preserve"><value>Напоминания об отдыхе</value></data>
+  <data name="MakerKey_sharing_detection" xml:space="preserve"><value>Распознавание общего прослушивания</value></data>
+  <data name="MakerKey_sidetone" xml:space="preserve"><value>Свой голос в разговоре</value></data>
+  <data name="MakerKey_sidetone_level" xml:space="preserve"><value>Громкость своего голоса</value></data>
+  <data name="MakerKey_single_tap_left" xml:space="preserve"><value>Одно касание, левый</value></data>
+  <data name="MakerKey_single_tap_right" xml:space="preserve"><value>Одно касание, правый</value></data>
+  <data name="MakerKey_sleep_detection" xml:space="preserve"><value>Пауза при засыпании</value></data>
+  <data name="MakerKey_sleep_mode" xml:space="preserve"><value>Режим сна</value></data>
+  <data name="MakerKey_smart_charging" xml:space="preserve"><value>Умная зарядка</value></data>
+  <data name="MakerKey_sound_effect" xml:space="preserve"><value>Звуковой эффект</value></data>
+  <data name="MakerKey_sound_leak_compensation" xml:space="preserve"><value>Компенсация утечки звука</value></data>
+  <data name="MakerKey_sound_leakage_reduction" xml:space="preserve"><value>Снижение утечки звука</value></data>
+  <data name="MakerKey_spatial_audio" xml:space="preserve"><value>Пространственный звук</value></data>
+  <data name="MakerKey_speak_to_chat" xml:space="preserve"><value>Разговор без снятия наушников</value></data>
+  <data name="MakerKey_speech_perception" xml:space="preserve"><value>Разборчивость речи</value></data>
+  <data name="MakerKey_surround_sound" xml:space="preserve"><value>Объёмный звук</value></data>
+  <data name="MakerKey_swap_channels" xml:space="preserve"><value>Поменять левый и правый</value></data>
+  <data name="MakerKey_tap_sensitivity" xml:space="preserve"><value>Чувствительность касаний</value></data>
+  <data name="MakerKey_tap_to_mute" xml:space="preserve"><value>Касание выключает микрофон</value></data>
+  <data name="MakerKey_tone_volume" xml:space="preserve"><value>Громкость сигналов</value></data>
+  <data name="MakerKey_touch_controls" xml:space="preserve"><value>Сенсорное управление</value></data>
+  <data name="MakerKey_touch_lock" xml:space="preserve"><value>Блокировка касаний</value></data>
+  <data name="MakerKey_touch_tone" xml:space="preserve"><value>Звук касания</value></data>
+  <data name="MakerKey_transparency_level" xml:space="preserve"><value>Уровень прозрачности</value></data>
+  <data name="MakerKey_transparency_pause" xml:space="preserve"><value>Пауза музыки в режиме прозрачности</value></data>
+  <data name="MakerKey_triple_tap" xml:space="preserve"><value>Тройное касание</value></data>
+  <data name="MakerKey_triple_tap_left" xml:space="preserve"><value>Тройное касание, левый</value></data>
+  <data name="MakerKey_triple_tap_right" xml:space="preserve"><value>Тройное касание, правый</value></data>
+  <data name="MakerKey_upscaling" xml:space="preserve"><value>Улучшение звука (DSEE)</value></data>
+  <data name="MakerKey_vibration" xml:space="preserve"><value>Вибрация</value></data>
+  <data name="MakerKey_vocal_enhancement" xml:space="preserve"><value>Усиление голоса</value></data>
+  <data name="MakerKey_voice_content" xml:space="preserve"><value>Режим речи</value></data>
+  <data name="MakerKey_voice_control" xml:space="preserve"><value>Голосовое управление</value></data>
+  <data name="MakerKey_voice_guidance" xml:space="preserve"><value>Голосовые подсказки</value></data>
+  <data name="MakerKey_volume_boost_in_noise" xml:space="preserve"><value>Громче в шуме</value></data>
+  <data name="MakerKey_volume_eq" xml:space="preserve"><value>Эквалайзер по громкости</value></data>
+  <data name="MakerKey_volume_limit" xml:space="preserve"><value>Ограничение громкости</value></data>
+  <data name="MakerKey_volume_notifications" xml:space="preserve"><value>Уведомления о тихой громкости</value></data>
+  <data name="MakerKey_volume_swipe" xml:space="preserve"><value>Громкость смахиванием</value></data>
+  <data name="MakerKey_volume_swipe_length" xml:space="preserve"><value>Интервал смахивания громкости</value></data>
+  <data name="MakerKey_wind_noise_reduction" xml:space="preserve"><value>Подавление шума ветра</value></data>
+  <data name="MakerOption_acoustic" xml:space="preserve"><value>Акустика</value></data>
+  <data name="MakerOption_airplane" xml:space="preserve"><value>Самолёт</value></data>
+  <data name="MakerOption_ambient" xml:space="preserve"><value>Окружающий звук</value></data>
+  <data name="MakerOption_automatic" xml:space="preserve"><value>Автоматически</value></data>
+  <data name="MakerOption_balanced" xml:space="preserve"><value>Сбалансированный</value></data>
+  <data name="MakerOption_bass_boost" xml:space="preserve"><value>Усиление басов</value></data>
+  <data name="MakerOption_bass_booster" xml:space="preserve"><value>Усиление басов</value></data>
+  <data name="MakerOption_bass_reducer" xml:space="preserve"><value>Меньше басов</value></data>
+  <data name="MakerOption_bold" xml:space="preserve"><value>Насыщенный</value></data>
+  <data name="MakerOption_bright" xml:space="preserve"><value>Яркий</value></data>
+  <data name="MakerOption_clarity" xml:space="preserve"><value>Чёткость</value></data>
+  <data name="MakerOption_classical" xml:space="preserve"><value>Классика</value></data>
+  <data name="MakerOption_clear" xml:space="preserve"><value>Чистый</value></data>
+  <data name="MakerOption_club" xml:space="preserve"><value>Клуб</value></data>
+  <data name="MakerOption_comfort" xml:space="preserve"><value>Мягкое</value></data>
+  <data name="MakerOption_commuting" xml:space="preserve"><value>Поездки</value></data>
+  <data name="MakerOption_concert_hall" xml:space="preserve"><value>Концертный зал</value></data>
+  <data name="MakerOption_custom" xml:space="preserve"><value>Свой</value></data>
+  <data name="MakerOption_dance" xml:space="preserve"><value>Танцевальная</value></data>
+  <data name="MakerOption_db" xml:space="preserve"><value>{0} дБ</value></data>
+  <data name="MakerOption_deep" xml:space="preserve"><value>Глубокий</value></data>
+  <data name="MakerOption_default" xml:space="preserve"><value>По умолчанию</value></data>
+  <data name="MakerOption_detail_clarity" xml:space="preserve"><value>Детальность и чистота</value></data>
+  <data name="MakerOption_director" xml:space="preserve"><value>Режиссёрский</value></data>
+  <data name="MakerOption_dynamic" xml:space="preserve"><value>Динамичный</value></data>
+  <data name="MakerOption_ear_adaptive" xml:space="preserve"><value>Под ваши уши</value></data>
+  <data name="MakerOption_edm" xml:space="preserve"><value>EDM</value></data>
+  <data name="MakerOption_electronic" xml:space="preserve"><value>Электроника</value></data>
+  <data name="MakerOption_excited" xml:space="preserve"><value>Энергичный</value></data>
+  <data name="MakerOption_fixed" xml:space="preserve"><value>Неподвижный</value></data>
+  <data name="MakerOption_flat" xml:space="preserve"><value>Ровный</value></data>
+  <data name="MakerOption_full" xml:space="preserve"><value>Полная</value></data>
+  <data name="MakerOption_gaming" xml:space="preserve"><value>Игры</value></data>
+  <data name="MakerOption_hard" xml:space="preserve"><value>Жёсткий</value></data>
+  <data name="MakerOption_head_tracking" xml:space="preserve"><value>За головой</value></data>
+  <data name="MakerOption_heavy" xml:space="preserve"><value>Тяжёлый</value></data>
+  <data name="MakerOption_heavy_bass" xml:space="preserve"><value>Много басов</value></data>
+  <data name="MakerOption_high" xml:space="preserve"><value>Высокий</value></data>
+  <data name="MakerOption_hip_hop" xml:space="preserve"><value>Хип-хоп</value></data>
+  <data name="MakerOption_hiphop" xml:space="preserve"><value>Хип-хоп</value></data>
+  <data name="MakerOption_home" xml:space="preserve"><value>Дом</value></data>
+  <data name="MakerOption_immersive" xml:space="preserve"><value>Объёмный</value></data>
+  <data name="MakerOption_indoor" xml:space="preserve"><value>В помещении</value></data>
+  <data name="MakerOption_jazz" xml:space="preserve"><value>Джаз</value></data>
+  <data name="MakerOption_left" xml:space="preserve"><value>Левый</value></data>
+  <data name="MakerOption_less_noise" xml:space="preserve"><value>Меньше шума</value></data>
+  <data name="MakerOption_light" xml:space="preserve"><value>Лёгкий</value></data>
+  <data name="MakerOption_light_bass" xml:space="preserve"><value>Мало басов</value></data>
+  <data name="MakerOption_lively" xml:space="preserve"><value>Живой</value></data>
+  <data name="MakerOption_longer" xml:space="preserve"><value>Длиннее</value></data>
+  <data name="MakerOption_longest" xml:space="preserve"><value>Длиннее всего</value></data>
+  <data name="MakerOption_lounge" xml:space="preserve"><value>Лаунж</value></data>
+  <data name="MakerOption_low" xml:space="preserve"><value>Низкий</value></data>
+  <data name="MakerOption_low_latency" xml:space="preserve"><value>Низкая задержка</value></data>
+  <data name="MakerOption_main" xml:space="preserve"><value>Основной</value></data>
+  <data name="MakerOption_medium" xml:space="preserve"><value>Средний</value></data>
+  <data name="MakerOption_mellow" xml:space="preserve"><value>Мягкий тёплый</value></data>
+  <data name="MakerOption_memory_foam" xml:space="preserve"><value>Пена с памятью</value></data>
+  <data name="MakerOption_minutes" xml:space="preserve"><value>{0} мин</value></data>
+  <data name="MakerOption_moderate" xml:space="preserve"><value>Умеренный</value></data>
+  <data name="MakerOption_more_bass" xml:space="preserve"><value>Больше басов</value></data>
+  <data name="MakerOption_more_noise" xml:space="preserve"><value>Больше шума</value></data>
+  <data name="MakerOption_more_treble" xml:space="preserve"><value>Больше высоких</value></data>
+  <data name="MakerOption_movie" xml:space="preserve"><value>Кино</value></data>
+  <data name="MakerOption_music" xml:space="preserve"><value>Музыка</value></data>
+  <data name="MakerOption_natural" xml:space="preserve"><value>Естественный</value></data>
+  <data name="MakerOption_nc_high" xml:space="preserve"><value>Шумоподавление, сильное</value></data>
+  <data name="MakerOption_noise_cancellation_high" xml:space="preserve"><value>Шумоподавление, сильное</value></data>
+  <data name="MakerOption_nc_low" xml:space="preserve"><value>Шумоподавление, слабое</value></data>
+  <data name="MakerOption_noise_cancellation_low" xml:space="preserve"><value>Шумоподавление, слабое</value></data>
+  <data name="MakerOption_nc_mid" xml:space="preserve"><value>Шумоподавление, среднее</value></data>
+  <data name="MakerOption_noise_cancellation_mid" xml:space="preserve"><value>Шумоподавление, среднее</value></data>
+  <data name="MakerOption_neutral" xml:space="preserve"><value>Нейтральный</value></data>
+  <data name="MakerOption_never" xml:space="preserve"><value>Никогда</value></data>
+  <data name="MakerOption_next_track" xml:space="preserve"><value>Следующий трек</value></data>
+  <data name="MakerOption_noise_cancellation_off" xml:space="preserve"><value>Шумоподавление выключено</value></data>
+  <data name="MakerOption_noise_control" xml:space="preserve"><value>Управление шумом</value></data>
+  <data name="MakerOption_noisy" xml:space="preserve"><value>Шумное место</value></data>
+  <data name="MakerOption_none" xml:space="preserve"><value>Ничего</value></data>
+  <data name="MakerOption_normal" xml:space="preserve"><value>Обычный</value></data>
+  <data name="MakerOption_outdoor" xml:space="preserve"><value>На улице</value></data>
+  <data name="MakerOption_pass_through" xml:space="preserve"><value>Сквозной звук</value></data>
+  <data name="MakerOption_pause" xml:space="preserve"><value>Пауза</value></data>
+  <data name="MakerOption_pause_and_resume" xml:space="preserve"><value>Пауза и продолжение</value></data>
+  <data name="MakerOption_play_pause" xml:space="preserve"><value>Пуск и пауза</value></data>
+  <data name="MakerOption_podcast" xml:space="preserve"><value>Подкасты</value></data>
+  <data name="MakerOption_pop" xml:space="preserve"><value>Поп</value></data>
+  <data name="MakerOption_preset" xml:space="preserve"><value>Пресет {0}</value></data>
+  <data name="MakerOption_press_once_to_mute" xml:space="preserve"><value>Одно — выключить микрофон, два — завершить</value></data>
+  <data name="MakerOption_press_twice_to_mute" xml:space="preserve"><value>Одно — завершить, два — выключить микрофон</value></data>
+  <data name="MakerOption_previous_track" xml:space="preserve"><value>Предыдущий трек</value></data>
+  <data name="MakerOption_punchy" xml:space="preserve"><value>Напористый</value></data>
+  <data name="MakerOption_r_and_b" xml:space="preserve"><value>R&amp;B</value></data>
+  <data name="MakerOption_relaxed" xml:space="preserve"><value>Расслабленный</value></data>
+  <data name="MakerOption_right" xml:space="preserve"><value>Правый</value></data>
+  <data name="MakerOption_rock" xml:space="preserve"><value>Рок</value></data>
+  <data name="MakerOption_shooter_games" xml:space="preserve"><value>Шутеры</value></data>
+  <data name="MakerOption_shorter" xml:space="preserve"><value>Короче</value></data>
+  <data name="MakerOption_shortest" xml:space="preserve"><value>Короче всего</value></data>
+  <data name="MakerOption_silicone" xml:space="preserve"><value>Силикон</value></data>
+  <data name="MakerOption_slower" xml:space="preserve"><value>Медленнее</value></data>
+  <data name="MakerOption_slowest" xml:space="preserve"><value>Медленнее всего</value></data>
+  <data name="MakerOption_smart" xml:space="preserve"><value>Умный</value></data>
+  <data name="MakerOption_soft" xml:space="preserve"><value>Мягкий</value></data>
+  <data name="MakerOption_sound_by_luca" xml:space="preserve"><value>Sound by Luca</value></data>
+  <data name="MakerOption_sound_quality" xml:space="preserve"><value>Качество звука</value></data>
+  <data name="MakerOption_speech" xml:space="preserve"><value>Речь</value></data>
+  <data name="MakerOption_spotify" xml:space="preserve"><value>Spotify</value></data>
+  <data name="MakerOption_stable_connection" xml:space="preserve"><value>Стабильность связи</value></data>
+  <data name="MakerOption_strong" xml:space="preserve"><value>Сильный</value></data>
+  <data name="MakerOption_studio" xml:space="preserve"><value>Студия</value></data>
+  <data name="MakerOption_surroundings" xml:space="preserve"><value>Окружение</value></data>
+  <data name="MakerOption_talk_thru" xml:space="preserve"><value>TalkThru</value></data>
+  <data name="MakerOption_tones" xml:space="preserve"><value>Сигналы</value></data>
+  <data name="MakerOption_tones_and_voice" xml:space="preserve"><value>Сигналы и голос</value></data>
+  <data name="MakerOption_track_control" xml:space="preserve"><value>Треки</value></data>
+  <data name="MakerOption_traffic" xml:space="preserve"><value>Транспорт</value></data>
+  <data name="MakerOption_transparency_high" xml:space="preserve"><value>Прозрачность, сильная</value></data>
+  <data name="MakerOption_transparency_low" xml:space="preserve"><value>Прозрачность, слабая</value></data>
+  <data name="MakerOption_traveling" xml:space="preserve"><value>Путешествия</value></data>
+  <data name="MakerOption_treble_boost" xml:space="preserve"><value>Усиление высоких</value></data>
+  <data name="MakerOption_ultra" xml:space="preserve"><value>Максимальное</value></data>
+  <data name="MakerOption_user" xml:space="preserve"><value>Пользовательский {0}</value></data>
+  <data name="MakerOption_vocal" xml:space="preserve"><value>Вокал</value></data>
+  <data name="MakerOption_vocal_boost" xml:space="preserve"><value>Усиление голоса</value></data>
+  <data name="MakerOption_vocal_booster" xml:space="preserve"><value>Усиление голоса</value></data>
+  <data name="MakerOption_voice" xml:space="preserve"><value>Голос</value></data>
+  <data name="MakerOption_voice_assistant" xml:space="preserve"><value>Голосовой помощник</value></data>
+  <data name="MakerOption_voice_boost" xml:space="preserve"><value>Усиление голоса</value></data>
+  <data name="MakerOption_voice_focus" xml:space="preserve"><value>Фокус на голосе</value></data>
+  <data name="MakerOption_volume_control" xml:space="preserve"><value>Громкость</value></data>
+  <data name="MakerOption_volume_down" xml:space="preserve"><value>Тише</value></data>
+  <data name="MakerOption_volume_up" xml:space="preserve"><value>Громче</value></data>
+  <data name="MakerOption_wind" xml:space="preserve"><value>Ветер</value></data>
 </root>

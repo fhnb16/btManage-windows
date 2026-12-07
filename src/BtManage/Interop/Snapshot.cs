@@ -83,8 +83,15 @@ internal sealed record Device(
     int? VendorId,
     int? ProductId,
     IReadOnlyList<string> Profiles,
-    long? LastConnectedMs)
+    long? LastConnectedMs,
+    string? Brand = null,
+    IReadOnlyList<MakerSetting>? Settings = null,
+    string? ModelNumber = null,
+    string? Firmware = null)
 {
+    /// <summary>The settings the device has over its maker's protocol, while its link is open.</summary>
+    public IReadOnlyList<MakerSetting> MakerSettings => Settings ?? [];
+
     public Cell? Cell(Role role) => Cells.FirstOrDefault(cell => cell.Role == role);
 
     /// <summary>Two earbuds and a case, as opposed to one battery for the whole device.</summary>
@@ -107,6 +114,40 @@ internal sealed record Cell(Role Role, int Percent, bool Charging, bool? InEar, 
 
     public bool IsLow(int threshold) => Percent <= threshold && !Charging;
 }
+
+/// <summary>
+/// A setting of a device over its maker's protocol: a switch (1 on, 0 off), a choice among
+/// <see cref="Options"/>, or a level from <see cref="Min"/> to <see cref="Max"/>. Keys and
+/// option labels are words of the core's vocabulary; <see cref="Value"/> is null while unknown.
+/// </summary>
+internal sealed record MakerSetting(
+    string Key,
+    string Type,
+    IReadOnlyList<MakerOption>? Options,
+    int? Min,
+    int? Max,
+    int? Step,
+    int? Value);
+
+internal sealed record MakerOption(int Value, string Label);
+
+/// <summary>A session the core started with a device's maker's protocol.</summary>
+internal sealed record VendorOpen(string Brand, VendorTransport Transport, IReadOnlyList<string> Send);
+
+/// <summary>How to reach the maker's protocol: an RFCOMM channel, an L2CAP channel or GATT.</summary>
+internal sealed record VendorTransport(
+    string Kind,
+    string? Uuid,
+    int? Channel,
+    bool Secure,
+    int? Psm,
+    string? Service,
+    string? Write,
+    string? Notify,
+    string? Address);
+
+/// <summary>Packets to send, in hexadecimal, and the list when it changed.</summary>
+internal sealed record VendorUpdate(IReadOnlyList<string> Send, Snapshot? Snapshot);
 
 /// <summary>The recorded levels of one battery, oldest first.</summary>
 internal sealed record RoleHistory(Role Role, IReadOnlyList<HistoryPoint> Points);
@@ -132,6 +173,9 @@ internal sealed record SystemDeviceInfo
     public ushort? VendorId { get; init; }
     public ushort? ProductId { get; init; }
     public IReadOnlyList<ushort> Services { get; init; } = [];
+
+    /// <summary>Every service UUID the device offers, in lower case: makers' own services name their protocol.</summary>
+    public IReadOnlyList<string> Uuids { get; init; } = [];
     public byte? Battery { get; init; }
     public long? LastConnectedMs { get; init; }
 }
@@ -146,4 +190,6 @@ internal sealed record SystemDeviceInfo
 [JsonSerializable(typeof(IReadOnlyList<SharePeer>))]
 [JsonSerializable(typeof(IReadOnlyList<ShareEvent>))]
 [JsonSerializable(typeof(IReadOnlyList<string>))]
+[JsonSerializable(typeof(VendorOpen))]
+[JsonSerializable(typeof(VendorUpdate))]
 internal sealed partial class CoreJson : JsonSerializerContext;
