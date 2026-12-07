@@ -494,6 +494,14 @@ MakerOption_press_twice_to_mute | Once to hang up, twice to mute | Одно — 
 MakerOption_previous_track | Previous track | Предыдущий трек
 MakerOption_punchy | Punchy | Напористый
 MakerOption_r_and_b | R&B | R&B
+MakerOption_rnb | R&B | R&B
+MakerOption_latin | Latin | Латино
+MakerOption_piano | Piano | Фортепиано
+MakerOption_small_speakers | Small speakers | Маленькие динамики
+MakerOption_soundcore_signature | Soundcore Signature | Soundcore Signature
+MakerOption_spoken_word | Spoken word | Речь
+MakerOption_treble_booster | Treble boost | Усиление высоких
+MakerOption_treble_reducer | Less treble | Меньше высоких
 MakerOption_relaxed | Relaxed | Расслабленный
 MakerOption_right | Right | Правый
 MakerOption_rock | Rock | Рок

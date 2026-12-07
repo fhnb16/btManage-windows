@@ -481,6 +481,14 @@
   <data name="MakerOption_previous_track" xml:space="preserve"><value>Предыдущий трек</value></data>
   <data name="MakerOption_punchy" xml:space="preserve"><value>Напористый</value></data>
   <data name="MakerOption_r_and_b" xml:space="preserve"><value>R&amp;B</value></data>
+  <data name="MakerOption_rnb" xml:space="preserve"><value>R&amp;B</value></data>
+  <data name="MakerOption_latin" xml:space="preserve"><value>Латино</value></data>
+  <data name="MakerOption_piano" xml:space="preserve"><value>Фортепиано</value></data>
+  <data name="MakerOption_small_speakers" xml:space="preserve"><value>Маленькие динамики</value></data>
+  <data name="MakerOption_soundcore_signature" xml:space="preserve"><value>Soundcore Signature</value></data>
+  <data name="MakerOption_spoken_word" xml:space="preserve"><value>Речь</value></data>
+  <data name="MakerOption_treble_booster" xml:space="preserve"><value>Усиление высоких</value></data>
+  <data name="MakerOption_treble_reducer" xml:space="preserve"><value>Меньше высоких</value></data>
   <data name="MakerOption_relaxed" xml:space="preserve"><value>Расслабленный</value></data>
   <data name="MakerOption_right" xml:space="preserve"><value>Правый</value></data>
   <data name="MakerOption_rock" xml:space="preserve"><value>Рок</value></data>

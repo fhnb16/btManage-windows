@@ -481,6 +481,14 @@
   <data name="MakerOption_previous_track" xml:space="preserve"><value>Previous track</value></data>
   <data name="MakerOption_punchy" xml:space="preserve"><value>Punchy</value></data>
   <data name="MakerOption_r_and_b" xml:space="preserve"><value>R&amp;B</value></data>
+  <data name="MakerOption_rnb" xml:space="preserve"><value>R&amp;B</value></data>
+  <data name="MakerOption_latin" xml:space="preserve"><value>Latin</value></data>
+  <data name="MakerOption_piano" xml:space="preserve"><value>Piano</value></data>
+  <data name="MakerOption_small_speakers" xml:space="preserve"><value>Small speakers</value></data>
+  <data name="MakerOption_soundcore_signature" xml:space="preserve"><value>Soundcore Signature</value></data>
+  <data name="MakerOption_spoken_word" xml:space="preserve"><value>Spoken word</value></data>
+  <data name="MakerOption_treble_booster" xml:space="preserve"><value>Treble boost</value></data>
+  <data name="MakerOption_treble_reducer" xml:space="preserve"><value>Less treble</value></data>
   <data name="MakerOption_relaxed" xml:space="preserve"><value>Relaxed</value></data>
   <data name="MakerOption_right" xml:space="preserve"><value>Right</value></data>
   <data name="MakerOption_rock" xml:space="preserve"><value>Rock</value></data>
